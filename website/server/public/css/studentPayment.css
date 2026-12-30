@@ -1,0 +1,414 @@
+/* ===========================
+   Student Payments Page (match dashboard)
+   =========================== */
+
+/* page base: make it look like dashboard pages */
+body {
+  margin: 0;
+  color: var(--text);
+  background:
+    radial-gradient(
+      900px 520px at 18% 12%,
+      rgba(245, 166, 35, 0.18),
+      transparent 55%
+    ),
+    radial-gradient(
+      900px 520px at 86% 18%,
+      rgba(80, 160, 255, 0.18),
+      transparent 55%
+    ),
+    linear-gradient(180deg, var(--bg2), var(--bg));
+}
+
+/* wrapper match */
+.wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* fix sidebar styling on this page */
+.sidebar {
+  width: 290px;
+  position: fixed;
+  inset: 0 auto 0 0;
+  padding: 16px 14px;
+  border-right: 1px solid var(--border);
+  background: rgba(8, 26, 51, 0.72);
+  backdrop-filter: blur(12px);
+  z-index: 10;
+  overflow-y: auto;
+}
+
+/* keep your payments sidebar header but style it like dashboard */
+.profile-summary {
+  display: flex;
+  margin: 8px 8px 14px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.profile-summary h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 950;
+  letter-spacing: 0.2px;
+}
+
+.profile-summary p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* sidebarpay nav */
+.sidebar nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.sidebar nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: var(--text); /* override inline color */
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    background 0.18s ease;
+}
+
+.sidebar nav a:hover {
+  transform: translateX(2px);
+  border-color: rgba(245, 166, 35, 0.35);
+  background: rgba(245, 166, 35, 0.1);
+}
+
+/* logout area */
+.logout-container {
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.btn-logout {
+  width: 100%;
+  border: 0;
+  cursor: pointer;
+  border-radius: 14px;
+  padding: 11px 12px;
+  font-weight: 950;
+  letter-spacing: 0.2px;
+  background: rgba(255, 77, 109, 0.92);
+  color: var(--bg2);
+  transition:
+    transform 0.18s ease,
+    filter 0.18s ease;
+}
+
+.btn-logout:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+/* main content spacing (account for fixed sidebar) */
+.content {
+  flex: 1;
+  margin-left: 290px;
+  padding: 18px 18px 34px;
+  min-height: 100vh;
+}
+
+/* section card look (like dashboard panels) */
+.content section.active {
+  display: block;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  animation: panelIn 520ms cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+
+.content h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 950;
+  letter-spacing: 0.2px;
+}
+
+/* toolbar row (semester + buttons) */
+#semesterSelect {
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  outline: none;
+}
+
+#semesterSelect:focus {
+  border-color: rgba(245, 166, 35, 0.55);
+  box-shadow: 0 0 0 4px rgba(245, 166, 35, 0.16);
+}
+
+/* style Refresh + Pay buttons like dashboard */
+#refreshBtn,
+#payAllBtn {
+  border: 0;
+  cursor: pointer;
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-weight: 950;
+  letter-spacing: 0.2px;
+  transition:
+    transform 0.18s ease,
+    filter 0.18s ease,
+    background 0.18s ease;
+}
+
+#refreshBtn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--text);
+}
+
+#refreshBtn:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+#payAllBtn {
+  background: rgba(255, 77, 109, 0.92);
+  color: var(--bg);
+}
+
+#payAllBtn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+/* your existing .danger should still work */
+button.danger {
+  background: rgba(255, 77, 109, 0.92) !important;
+  color: var(--text) !important;
+}
+
+/* TABLE: match dashboard tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+thead th {
+  position: sticky;
+  top: 0;
+  background: rgba(15, 42, 79, 0.92);
+  color: rgba(238, 243, 255, 0.92);
+  font-weight: 950;
+  letter-spacing: 0.2px;
+  padding: 12px 14px;
+  text-align: left;
+  font-size: 13px;
+  z-index: 1;
+}
+
+tbody td {
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 13px;
+  color: var(--text);
+}
+
+tbody tr:hover td {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* status pill (optional if your JS adds text like Paid/Unpaid) */
+.payStatus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 950;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+}
+.payStatus.paid {
+  color: var(--ok);
+}
+.payStatus.unpaid {
+  color: rgba(255, 77, 109, 0.92);
+}
+
+/* action buttons inside table (if your JS creates <button>) */
+table button {
+  border: 1px solid var(--border);
+  background: var(--bg2);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 8px 10px;
+  cursor: pointer;
+  font-weight: 950;
+  font-size: 12px;
+  transition:
+    transform 0.18s ease,
+    background 0.18s ease,
+    border-color 0.18s ease;
+}
+
+table button:hover {
+  transform: translateY(-1px);
+  border-color: var(--border);
+  background: var(--bg);
+}
+
+/* total line */
+#totalLine {
+  margin-top: 14px !important;
+  color: var(--text);
+  font-weight: 900;
+}
+
+/* responsive */
+@media (max-width: 900px) {
+  .sidebar {
+    position: static;
+    width: 100%;
+  }
+  .content {
+    margin-left: 0;
+  }
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+/* ===== Payments layout FIX (sidebar visibility) ===== */
+
+/* Ensure wrapper is the flex container */
+.wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar visible on desktop */
+.sidebar {
+  width: 290px;
+  flex: 0 0 290px;
+  position: sticky; /* ✅ better than fixed for this page */
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+
+  border-right: 1px solid var(--border);
+  background: var(--bg);
+  backdrop-filter: blur(12px);
+  z-index: 20;
+}
+
+/* Content next to sidebar */
+.content {
+  flex: 1;
+  margin-left: 0 !important; /* ✅ remove fixed-layout assumptions */
+  padding: 18px 18px 34px;
+  min-width: 0; /* ✅ prevents overflow hiding sidebar */
+}
+
+/* Mobile: sidebar becomes top panel (always visible) */
+@media (max-width: 900px) {
+  .wrapper {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    flex: none;
+    position: relative;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+}
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100vh;
+  width: 290px;
+  z-index: 50;
+}
+
+.content {
+  margin-left: 290px !important;
+}
+/* ===========================
+   Payments page sidebar VISIBILITY FIX
+   (Dashboard CSS hides sidebar by default)
+   =========================== */
+
+/* Force sidebar visible on pages that don't set body.is-loaded */
+body:not(.student) .sidebar,
+body.student-payments .sidebar,
+body .sidebar {
+  transform: none !important;
+  opacity: 1 !important;
+}
+
+/* Layout: keep sidebar + content always visible */
+.wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 290px;
+  flex: 0 0 290px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 50;
+}
+
+/* content next to it */
+.content {
+  flex: 1;
+  margin-left: 0 !important; /* prevent conflicts with fixed layout */
+  min-width: 0;
+}
+
+/* Make the back link readable (no inline color needed) */
+.sidebar nav a {
+  color: var(--text) !important;
+  text-decoration: none;
+}
+
+/* Mobile */
+@media (max-width: 900px) {
+  .wrapper {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    flex: none;
+    position: relative;
+    height: auto;
+  }
+}

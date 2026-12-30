@@ -1,0 +1,163 @@
+/* =========================
+   HEADER (Account + Dropdown) - matches home.css theme
+   Add this at the END of home.css
+========================= */
+
+/* Make auth area align nicely */
+.nav__auth {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Icon button (Cart) to match your nav buttons */
+.nav__iconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 40px;
+  border-radius: 8px;
+  border: 2px solid var(--accent);
+  background: transparent;
+  color: var(--text);
+  text-decoration: none;
+  opacity: 0.92;
+}
+
+.nav__iconBtn:hover {
+  opacity: 1;
+}
+
+/* Ensure svg fits */
+.nav__iconBtn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Account wrapper */
+.account {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Account icon button same style as nav__btn */
+.account__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 40px;
+  border-radius: 8px;
+  border: 2px solid var(--accent);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  opacity: 0.92;
+}
+
+.account__btn:hover {
+  opacity: 1;
+}
+
+.account__btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Dropdown menu */
+.account__menu {
+  position: absolute;
+  right: 0;
+  top: 100%; /* IMPORTANT: removes hover "dead gap" */
+  margin-top: 10px; /* spacing without breaking hover */
+  width: 260px;
+  border-radius: 14px;
+  background:var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 10px;
+  z-index: 9999;
+
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+/* ✅ Fix disappearing: keep open when hovering the menu itself */
+.account:hover .account__menu,
+.account__menu:hover,
+.account.open .account__menu {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Menu header */
+.account__top {
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+
+.account__name {
+  color: var(--text);
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 0.4px;
+}
+
+.account__role {
+  margin-top: 4px;
+  color: var(--muted);
+  font-weight: 800;
+  font-size: 12px;
+  text-transform: capitalize;
+}
+
+/* Menu items */
+.account__item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 10px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.account__item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+/* Dot indicator */
+.account__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(245, 166, 35, 0.18);
+}
+
+/* Logout button */
+.account__item--danger {
+  color: rgba(255, 120, 120, 0.98);
+}
+
+/* Mobile: menu takes full width under the account button */
+@media (max-width: 760px) {
+  .account__menu {
+    right: 0;
+    left: auto;
+    width: min(92vw, 320px);
+  }
+}

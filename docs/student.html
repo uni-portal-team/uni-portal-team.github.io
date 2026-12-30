@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  <script src="./js/mockApi.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Dashboard</title>
+
+    <link rel="stylesheet" href="./css/student.css" />
+    <link rel="stylesheet" href="./css/chatWidget.css" />
+    <link rel="stylesheet" href="./vendor/fontawesome/css/all.min.css" />
+    <!-- Icons -->
+    <!-- <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+    /> -->
+    <link rel="stylesheet" href="./css/home.css" />
+    <link rel="stylesheet" href="./css/header.css" />
+    <link rel="stylesheet" href="./css/theme.css" />
+
+    <!-- Keep your existing JS files exactly -->
+    <script src="./js/header.js" defer></script>
+    <script defer src="./js/student.js"></script>
+    <script defer src="./js/student2.js"></script>
+    <script defer src="./js/ai.js"></script>
+    <script defer src="./js/studentGpaChart.js"></script>
+  </head>
+
+  <body class="student">
+    <div class="wrap">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="profile-summary">
+          <div class="avatar">
+            <i class="fas fa-user-graduate"></i>
+          </div>
+          <div class="pmeta">
+            <h3 id="student-name">Student Name</h3>
+            <p id="student-major">Major</p>
+            <p id="student-gpa">GPA: 0.00</p>
+          </div>
+        </div>
+
+        <nav>
+          <ul>
+            <li class="active">
+              <a href="#profile">
+                <span class="navIco"><i class="fas fa-th-large"></i></span>
+                Dashboard
+              </a>
+            </li>
+
+            <li>
+              <a href="#course-registration">
+                <span class="navIco"><i class="fas fa-book-open"></i></span>
+                Course Registration
+              </a>
+            </li>
+
+            <li>
+              <a href="#my-enrollments">
+                <span class="navIco"><i class="fas fa-layer-group"></i></span>
+                My Enrollments
+              </a>
+            </li>
+
+            <li>
+              <a href="#grades">
+                <span class="navIco"><i class="fas fa-chart-line"></i></span>
+                Grades
+              </a>
+            </li>
+
+            <li>
+              <a href="#ai-assistant">
+                <span class="navIco"><i class="fas fa-robot"></i></span>
+                AI Assistant
+              </a>
+            </li>
+
+            <li>
+              <a onclick="window.location.href='./student_exams.html'">
+                <span class="navIco"><i class="fas fa-vial"></i></span>
+                Exams
+              </a>
+            </li>
+
+            <li>
+              <a
+                onclick="window.location.href='./student_online_courses.html'"
+              >
+                <span class="navIco"><i class="fas fa-play-circle"></i></span>
+                Online Courses
+              </a>
+            </li>
+
+            <li>
+              <a onclick="window.location.href='./studentPayments.html'">
+                <span class="navIco"><i class="fas fa-credit-card"></i></span>
+                Payments
+              </a>
+            </li>
+          </ul>
+
+          <div class="logout-container">
+            <button id="logout-btn" class="btn btn--danger">
+              <i class="fas fa-sign-out-alt"></i>
+              Logout
+            </button>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- Main -->
+      <main class="content">
+        <!-- Top bar -->
+            <header class="nav" id="siteHeader">
+      <div class="nav__inner">
+        <a class="brand" href="/">
+          <span class="brand__accent">UNI</span> PORTAL
+        </a>
+
+        <button
+          class="nav__burger"
+          id="burger"
+          aria-label="Open menu"
+          aria-expanded="false"
+        >
+          <!-- burger icon -->
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M4 6h16M4 12h16M4 18h16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+
+        <nav class="nav__links" id="navLinks">
+          <a href="/#home" data-nav="home">HOME</a>
+          <a href="/#features" data-nav="about">ABOUT</a>
+          <a href="/#courses" data-nav="courses">HELP</a>
+          <a href="/#contact" data-nav="contact">CONTACT</a>
+
+          <a href="./shop.html" data-nav="shop">SHOP</a>
+
+          <a class="nav__iconBtn" href="./cart.html" title="Cart" aria-label="Cart">
+            <!-- cart icon -->
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M6 6h15l-2 9H8L6 6Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M6 6 5 3H2"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2ZM18 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"
+                fill="currentColor"
+              />
+            </svg>
+          </a>
+          <button
+            class="themeToggle"
+            id="themeToggle"
+            type="button"
+            aria-label="Toggle theme"
+            title="Toggle theme"
+          >
+            <i class="fas fa-moon" id="themeIcon" aria-hidden="true"></i>
+          </button>
+          <!-- AUTH AREA (changes dynamically) -->
+          <div class="nav__auth" id="navAuth">
+            <!-- Logged-out buttons (default; JS will replace if logged in) -->
+            <a href="./login.html" class="nav__btn" id="navLoginBtn">LOGIN</a>
+            <a
+              href="./register.html"
+              class="nav__btn nav__btn--ghost"
+              id="navRegisterBtn"
+              >REGISTER</a
+            >
+          </div>
+        </nav>
+      </div>
+    </header>
+
+        <!-- =======================
+             DASHBOARD / PROFILE
+             ======================= -->
+        <section id="profile">
+          <div class="dashLayout">
+            <div class="dashMain">
+              <!-- New Courses -->
+              <!-- <div class="card card--big">
+                <div class="cardHead">
+                  <h2>New Courses</h2>
+                  <button
+                    class="ghostLink"
+                    type="button"
+                    data-go="course-registration"
+                  >
+                    View all <i class="fas fa-arrow-right"></i>
+                  </button>
+                </div>
+
+                <div id="new-courses-grid" class="courseCards">
+                  <div class="courseCard skel"></div>
+                  <div class="courseCard skel"></div>
+                  <div class="courseCard skel"></div>
+                </div>
+              </div> -->
+              <div class="card">
+                <div class="cardHead">
+                  <h3>Upcoming Tasks</h3>
+                  <button class="ghostLink" type="button" data-go="grades">
+                    Grades <i class="fas fa-arrow-right"></i>
+                  </button>
+                </div>
+
+                <div id="upcomingList" class="taskList">
+                  <div class="listEmpty mutedSmall">
+                    Loading upcoming tasks...
+                  </div>
+                </div>
+              </div>
+              <!-- Widgets row -->
+              <div class="widgetRow">
+                <div class="card">
+                  <div class="cardHead">
+                    <h3>Learning Time</h3>
+                    <span class="chip">Today</span>
+                  </div>
+
+                  <div class="donutWrap">
+                    <div class="donut">
+                      <div class="donutInner">
+                        <div class="donutValue">2h 40m</div>
+                        <div class="donutLabel">Study</div>
+                      </div>
+                    </div>
+
+                    <div class="legend">
+                      <!-- <div class="legItem">
+                        <span class="dot d1"></span> Reading
+                      </div> -->
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card">
+                  <div class="cardHead">
+                    <h3>GPA Trend</h3>
+                    <span class="chip">By Semester</span>
+                  </div>
+
+                  <div class="spark spark--semesters">
+                    <svg
+                      id="gpaSpark"
+                      viewBox="0 0 240 92"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                    >
+                      <!-- soft grid (optional) -->
+                      <path class="gridLine" d="M10,20 H230" />
+                      <path class="gridLine" d="M10,46 H230" />
+                      <path class="gridLine" d="M10,72 H230" />
+
+                      <!-- Filled areas -->
+                      <path id="studentArea" fill="rgba(245,166,35,.10)" d="" />
+                      <path id="deptArea" fill="rgba(45,130,255,.10)" d="" />
+
+                      <!-- Lines -->
+                      <path
+                        id="studentLine"
+                        d=""
+                        fill="none"
+                        stroke="rgba(245,166,35,.90)"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        id="deptLine"
+                        d=""
+                        fill="none"
+                        stroke="rgba(45,130,255,.90)"
+                        stroke-width="3"
+                        stroke-dasharray="6 4"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+
+                    <div class="sparkLegend">
+                      <div class="leg">
+                        <span class="swatch sw1"></span> Your GPA
+                      </div>
+                      <div class="leg">
+                        <span class="swatch sw2"></span> Department Average
+                      </div>
+                    </div>
+
+                    <div
+                      id="sparkLabels"
+                      class="sparkLabels sparkLabels--wrap"
+                    ></div>
+
+                    <div
+                      id="gpaChartMsg"
+                      class="mutedSmall"
+                      style="display: none; margin-top: 8px"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- My Courses (with progress bars) -->
+              <div class="card card--big">
+                <div class="cardHead">
+                  <h2>My Courses</h2>
+                  <button
+                    class="ghostLink"
+                    type="button"
+                    data-go="my-enrollments"
+                  >
+                    Open enrollments <i class="fas fa-arrow-right"></i>
+                  </button>
+                </div>
+
+                <div id="my-courses-list" class="courseList">
+                  <div class="listEmpty mutedSmall">
+                    Loading your current enrollments...
+                  </div>
+                </div>
+              </div>
+
+              <!-- Profile form (kept) -->
+              <div class="card card--big">
+                <div class="cardHead">
+                  <h2>My Profile</h2>
+                  <span class="mutedSmall"
+                    >Review and update your personal information</span
+                  >
+                </div>
+
+                <div class="profile-container">
+                  <form id="profile-form" class="profile-form">
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label for="student-number">Student Number</label>
+                        <input type="text" id="student-number" readonly />
+                      </div>
+                      <div class="form-group">
+                        <label for="national-code">National Code</label>
+                        <input type="text" id="national-code" readonly />
+                      </div>
+                    </div>
+
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label for="major">Major</label>
+                        <input type="text" id="major" readonly />
+                      </div>
+                      <div class="form-group">
+                        <label for="enrollment-year">Enrollment Year</label>
+                        <input type="text" id="enrollment-year" readonly />
+                      </div>
+                    </div>
+
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label for="first-name">First Name*</label>
+                        <input type="text" id="first-name" required />
+                      </div>
+                      <div class="form-group">
+                        <label for="last-name">Last Name*</label>
+                        <input type="text" id="last-name" required />
+                      </div>
+                    </div>
+
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label for="email">Email*</label>
+                        <input type="email" id="email" required />
+                      </div>
+                      <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" />
+                      </div>
+                    </div>
+
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label for="date-of-birth">Date of Birth</label>
+                        <input type="date" id="date-of-birth" readonly />
+                      </div>
+                      <div class="form-group">
+                        <label for="address">Address</label>
+                        <input type="text" id="address" />
+                      </div>
+                    </div>
+
+                    <div class="form-actions">
+                      <button
+                        type="button"
+                        id="cancel-changes"
+                        class="btn btn--ghost"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="submit"
+                        id="save-profile"
+                        class="btn btn--primary"
+                      >
+                        Save Changes
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right panel -->
+            <aside class="dashSide">
+              <div class="card">
+                <div class="sideProfile">
+                  <div class="sideAvatar"><i class="fas fa-user"></i></div>
+                  <div class="sideName" id="right-student-name">Student</div>
+                  <div class="sideSub" id="right-student-major">Major</div>
+                </div>
+
+                <div class="sideStats">
+                  <div class="statMini">
+                    <div class="statMini__label">Cumulative GPA</div>
+                    <div class="statMini__value" id="cumulative-gpa1"></div>
+                  </div>
+                  <div class="statMini">
+                    <div class="statMini__label">Credits Passed</div>
+                    <div class="statMini__value" id="credits-pass"></div>
+                  </div>
+                  <div class="statMini">
+                    <div class="statMini__label">Credits Earned</div>
+                    <div class="statMini__value" id="credits-earned"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Calendar with Prev/Next -->
+              <div class="card">
+                <div class="cardHead">
+                  <h3>Calendar</h3>
+
+                  <div class="calControls">
+                    <button
+                      class="iconBtn"
+                      id="calPrev"
+                      type="button"
+                      aria-label="Previous month"
+                    >
+                      <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <span class="chip" id="calendarLabel">This Month</span>
+                    <button
+                      class="iconBtn"
+                      id="calNext"
+                      type="button"
+                      aria-label="Next month"
+                    >
+                      <i class="fas fa-chevron-right"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div id="miniCalendar" class="calendar"></div>
+                <div class="calendarPlanner">
+                  <div class="calendarPlanner__head">
+                    <div class="calendarPlanner__title" id="calendarDayLabel">
+                      Select a day to view reminders
+                    </div>
+                    <button
+                      class="miniBtn"
+                      id="calendarNewNoteBtn"
+                      type="button"
+                    >
+                      <i class="fas fa-plus"></i> New
+                    </button>
+                  </div>
+
+                  <form
+                    id="calendarNoteForm"
+                    class="calendarNoteForm isHidden"
+                    autocomplete="off"
+                  >
+                    <input type="hidden" id="calendarNoteId" />
+                    <div class="calendarNoteForm__row">
+                      <label for="calendarNoteDate">Date</label>
+                      <input type="date" id="calendarNoteDate" required />
+                    </div>
+                    <div class="calendarNoteForm__row">
+                      <label for="calendarNoteTitle">Title</label>
+                      <input
+                        type="text"
+                        id="calendarNoteTitle"
+                        maxlength="120"
+                        placeholder="Exam prep, project deadline, class reminder..."
+                        required
+                      />
+                    </div>
+                    <div class="calendarNoteForm__row">
+                      <label for="calendarNoteText">Details</label>
+                      <textarea
+                        id="calendarNoteText"
+                        rows="3"
+                        maxlength="3000"
+                        placeholder="Add details for this day..."
+                      ></textarea>
+                    </div>
+                    <div class="calendarNoteForm__row">
+                      <label for="calendarReminderTime">Reminder Time</label>
+                      <input type="time" id="calendarReminderTime" />
+                    </div>
+                    <div class="calendarNoteForm__row calendarNoteForm__check">
+                      <label>
+                        <input type="checkbox" id="calendarNoteDone" />
+                        Mark as done
+                      </label>
+                    </div>
+                    <div class="calendarNoteForm__actions">
+                      <button
+                        class="miniBtn"
+                        id="calendarCancelNoteBtn"
+                        type="button"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        class="btn btn--primary"
+                        id="calendarSaveNoteBtn"
+                        type="submit"
+                      >
+                        Save Note
+                      </button>
+                    </div>
+                  </form>
+
+                  <div id="calendarReminderList" class="calendarReminderList">
+                    <div class="listEmpty mutedSmall">
+                      No reminders for this day yet.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick Links -->
+              <div class="card">
+                <div class="cardHead">
+                  <h3>Quick Links</h3>
+                </div>
+                <div class="quickLinks">
+                  <button
+                    class="btn btn--primary"
+                    type="button"
+                    onclick="window.location.href='./student_exams.html'"
+                  >
+                    <i class="fas fa-vial"></i> Exams
+                  </button>
+                  <button
+                    class="btn btn--ghost"
+                    type="button"
+                    onclick="window.location.href='./student_online_courses.html'"
+                  >
+                    <i class="fas fa-play-circle"></i> Online Courses
+                  </button>
+                  <button
+                    class="btn btn--ghost"
+                    type="button"
+                    onclick="window.location.href='./studentPayments.html'"
+                  >
+                    <i class="fas fa-credit-card"></i> Payments
+                  </button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- =======================
+             COURSE REGISTRATION (KEPT)
+             ======================= -->
+        <section id="course-registration">
+          <div class="pageCard">
+            <div class="pageHead">
+              <h2>Course Registration</h2>
+              <p class="mutedSmall">
+                Browse available courses and register in sections.
+              </p>
+            </div>
+
+            <div class="course-results-container">
+              <h3 class="subTitle">Available Courses</h3>
+
+              <div class="tableWrap">
+                <table id="courses-table">
+                  <thead>
+                    <tr>
+                      <th>Course Code</th>
+                      <th>Course Name</th>
+                      <th>Department</th>
+                      <th>Credits</th>
+                      <th>Prerequisites</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="courses-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div id="sections-modal" class="modal">
+              <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h3 id="modal-course-title">Course Sections</h3>
+
+                <div class="prerequisite-check">
+                  <p id="prerequisite-status"></p>
+                </div>
+
+                <div class="tableWrap">
+                  <table id="sections-modal-table">
+                    <thead>
+                      <tr>
+                        <th>Day Of Week</th>
+                        <th>Professor</th>
+                        <th>Schedule</th>
+                        <th>Room</th>
+                        <th>Available Seats</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="sections-modal-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =======================
+             MY ENROLLMENTS (KEPT)
+             ======================= -->
+        <section id="my-enrollments">
+          <div class="pageCard">
+            <div class="pageHead">
+              <h2>My Enrollments</h2>
+              <p class="mutedSmall">Filter and manage your enrollments.</p>
+            </div>
+
+            <div class="enrollment-filters softBar">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="enrollment-semester">Semester:</label>
+                  <select id="enrollment-semester">
+                    <option value="current">Current</option>
+                    <option value="past">Past</option>
+                    <option value="all">All</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="enrollment-status">Status:</label>
+                  <select id="enrollment-status">
+                    <option value="all">All</option>
+                    <option value="active">Active</option>
+                    <option value="completed">Completed</option>
+                    <option value="dropped">Dropped</option>
+                  </select>
+                </div>
+
+                <button
+                  id="apply-enrollment-filters"
+                  class="btn btn--primary"
+                  type="button"
+                >
+                  Apply
+                </button>
+
+                <button
+                  id="drop-course-btn"
+                  class="btn btn--danger danger"
+                  disabled
+                  type="button"
+                >
+                  Drop Selected
+                </button>
+              </div>
+            </div>
+
+            <div class="enrollments-container">
+              <div class="tableWrap">
+                <table id="enrollments-table">
+                  <thead>
+                    <tr>
+                      <th>
+                        <input type="checkbox" id="select-all-enrollments" />
+                      </th>
+                      <th>Course</th>
+                      <th>Semster</th>
+                      <th>Professor</th>
+                      <th>Schedule</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="enrollments-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =======================
+             GRADES (KEPT)
+             ======================= -->
+        <section id="grades">
+          <div class="pageCard">
+            <div class="pageHead">
+              <h2>Grades & GPA</h2>
+              <p class="mutedSmall">
+                View semester grades and assignment details.
+              </p>
+            </div>
+
+            <div class="gpa-summary">
+              <div class="gpa-card">
+                <h3>Cumulative GPA</h3>
+                <p class="gpa-value" id="cumul">0.00</p>
+              </div>
+              <div class="gpa-card">
+                <h3>Credits Passed</h3>
+                <p class="gpa-value" id="pass-cred">0.00</p>
+              </div>
+              <div class="gpa-card">
+                <h3>Credits Earned</h3>
+                <p class="gpa-value" id="cred-ern">0</p>
+              </div>
+            </div>
+
+            <div class="grade-filters softBar">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="grade-semester">Semester:</label>
+                  <select id="grade-semester">
+                    <option value="all">All</option>
+                  </select>
+                </div>
+                <button
+                  id="apply-grade-filters"
+                  class="btn btn--primary"
+                  type="button"
+                >
+                  Apply Filter
+                </button>
+              </div>
+            </div>
+
+            <div class="grade-list-container">
+              <div class="tableWrap">
+                <table id="grades-table">
+                  <thead>
+                    <tr>
+                      <th>Course</th>
+                      <th>Semester</th>
+                      <th>Prof Num</th>
+                      <th>Professor</th>
+                      <th>Grade</th>
+                      <th>Credits</th>
+                      <th>Grade Points</th>
+                    </tr>
+                  </thead>
+                  <tbody id="grades-body"></tbody>
+                  <tfoot>
+                    <tr>
+                      <td colspan="5" class="summary-label">GPA Summary:</td>
+                      <td id="total-credits1">0</td>
+                      <td id="total-grade-points">0.00</td>
+                    </tr>
+                    <tr>
+                      <td colspan="5" class="summary-label">Cumulative GPA:</td>
+                      <td colspan="2" id="cumulative-gpa2">0.00</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+
+            <div id="assignment-modal" class="modal">
+              <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h3 id="modal-assignment-title">Assignment Details</h3>
+
+                <div class="course-info-section">
+                  <table class="info-table">
+                    <tr>
+                      <th>Course:</th>
+                      <td id="detail-course"></td>
+                      <th>Professor Number:</th>
+                      <td id="detail-section"></td>
+                    </tr>
+                    <tr>
+                      <th>Semester:</th>
+                      <td id="detail-semester"></td>
+                      <th>Professor:</th>
+                      <td id="detail-professor"></td>
+                    </tr>
+                  </table>
+                </div>
+
+                <div class="assignments-container">
+                  <div class="tableWrap">
+                    <table class="assignments-table">
+                      <thead>
+                        <tr>
+                          <th>Title</th>
+                          <th>Due Date</th>
+                          <th>Description</th>
+                          <th>Max Points</th>
+                          <th>Your Points</th>
+                          <th>Status</th>
+                          <th>Content</th>
+                        </tr>
+                      </thead>
+                      <tbody id="detail-description"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =======================
+             AI ASSISTANT (KEPT)
+             ======================= -->
+        <section id="ai-assistant">
+          <div class="pageCard">
+            <div class="pageHead">
+              <h2>AI Assistant</h2>
+              <p class="mutedSmall">
+                Ask anything about courses, enrollment, or generate an AI study
+                plan.
+              </p>
+            </div>
+
+            <div class="aiGrid">
+              <div class="aiCard">
+                <h3 class="subTitle">Ask AI</h3>
+                <form id="ai-form" class="aiForm">
+                  <textarea
+                    id="ai-prompt"
+                    rows="3"
+                    placeholder="Ask something..."
+                  ></textarea>
+                  <button id="ai-submit" type="submit" class="btn btn--primary">
+                    Ask AI
+                  </button>
+                </form>
+              </div>
+
+              <div class="aiCard">
+                <h3 class="subTitle">Performance analysis & study plan</h3>
+                <form id="study-plan-form" class="aiPlan">
+                  <label class="miniField">
+                    <span>Plan duration (days)</span>
+                    <input
+                      id="plan-duration"
+                      type="number"
+                      min="1"
+                      max="200"
+                      value="7"
+                    />
+                  </label>
+                  <label class="miniField">
+                    <span>Semester end date</span>
+                    <input id="semester-end" type="date" />
+                  </label>
+                  <label class="miniField">
+                    <span>Daily available hours</span>
+                    <input
+                      id="daily-hours"
+                      type="number"
+                      min="1"
+                      max="24"
+                      value="2"
+                    />
+                  </label>
+                  <label class="miniField miniField--wide">
+                    <span>Preferences (optional)</span>
+                    <input
+                      id="plan-preferences"
+                      type="text"
+                      placeholder="e.g., focus mornings"
+                    />
+                  </label>
+                  <button
+                    id="plan-generate"
+                    type="submit"
+                    class="btn btn--primary"
+                  >
+                    Generate Study Plan (JSON)
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <div class="ai-result">
+              <div class="ai-tabs">
+                <button
+                  type="button"
+                  class="ai-tab active"
+                  data-ai-tab="pretty"
+                >
+                  Pretty view
+                </button>
+                <button type="button" class="ai-tab" data-ai-tab="raw">
+                  Raw JSON
+                </button>
+                <button type="button" class="ai-copy" id="plan-copy">
+                  Copy JSON
+                </button>
+              </div>
+
+              <div id="plan-pretty" class="ai-panel active">
+                <div class="ai-empty">
+                  Generate a plan to see a structured view here.
+                </div>
+              </div>
+
+              <pre id="ai-output" class="ai-panel ai-json"></pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- Extra sections to keep sidebar stable -->
+        <!-- <section id="exams">
+          <div class="pageCard">
+            <div class="pageHead">
+              <h2>Exams</h2>
+              <p class="mutedSmall">Go to your exams center.</p>
+            </div>
+            <div class="actionCard">
+              <div class="actionLeft">
+                <div class="actionIcon"><i class="fas fa-vial"></i></div>
+                <div>
+                  <div class="actionTitle">Student Exams Center</div>
+                  <div class="mutedSmall">
+                    Schedules, registrations, and exam actions.
+                  </div>
+                </div>
+              </div>
+              <button
+                class="btn btn--primary"
+                type="button"
+                onclick="window.location.href='./student_exams.html'"
+              >
+                Open Exams
+              </button>
+            </div>
+          </div>
+        </section> -->
+
+        <section id="online-courses">
+          <div class="pageCard">
+            <div class="pageHead">
+              <h2>Online Courses</h2>
+              <p class="mutedSmall">Go to your online courses dashboard.</p>
+            </div>
+            <div class="actionCard">
+              <div class="actionLeft">
+                <div class="actionIcon"><i class="fas fa-play-circle"></i></div>
+                <div>
+                  <div class="actionTitle">Online Learning</div>
+                  <div class="mutedSmall">
+                    Watch course content and manage progress.
+                  </div>
+                </div>
+              </div>
+              <button
+                class="btn btn--primary"
+                type="button"
+                onclick="window.location.href='./student_online_courses.html'"
+              >
+                Open Online Courses
+              </button>
+            </div>
+          </div>
+        </section>
+        <!-- 
+        <section id="payments">
+          <div class="pageCard">
+            <div class="pageHead">
+              <h2>Payments</h2>
+              <p class="mutedSmall">Go to your payments dashboard.</p>
+            </div>
+            <div class="actionCard">
+              <div class="actionLeft">
+                <div class="actionIcon"><i class="fas fa-credit-card"></i></div>
+                <div>
+                  <div class="actionTitle">Payments Center</div>
+                  <div class="mutedSmall">View and manage payment history.</div>
+                </div>
+              </div>
+              <button
+                class="btn btn--primary"
+                type="button"
+                onclick="window.location.href='./studentPayments.html'"
+              >
+                Open Payments
+              </button>
+            </div>
+          </div>
+        </section> -->
+      </main>
+    </div>
+
+    <!-- Grades popup (KEPT) -->
+    <div id="grades-popup" class="popup-overlay">
+      <div class="popup-content">
+        <button class="close-popup">&times;</button>
+        <h3>Grades for <span id="popup-course-title"></span></h3>
+
+        <div class="grades-header">
+          <p>Section: <span id="popup-section-id"></span></p>
+          <p>Semester: <span id="popup-semester"></span></p>
+          <p>
+            Final Grade:
+            <span id="popup-final-grade" class="grade-badge"></span>
+          </p>
+        </div>
+
+        <h4>Assignment Submissions</h4>
+        <div class="tableWrap">
+          <table class="grades-table">
+            <thead>
+              <tr>
+                <th>Assignment</th>
+                <th>Submitted On</th>
+                <th>Grade</th>
+                <th>FilePath</th>
+              </tr>
+            </thead>
+            <tbody id="grades-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- IDs required by student2.js (safe hidden helpers) -->
+    <select id="reg-department" style="display: none"></select>
+    <div id="section-modal" class="modal" style="display: none">
+      <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h3>Section Modal</h3>
+      </div>
+    </div>
+
+    <script src="./js/chatWidget.js"></script>
+
+    <!-- Dashboard enhancements: calendar nav + tasks + progress bars (no edits to your JS files) -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        document.body.classList.add("is-loaded");
+
+        // Mirror names into chips after your student2.js loads profile
+        const syncNames = () => {
+          const name = document
+            .getElementById("student-name")
+            ?.textContent?.trim();
+          const major = document
+            .getElementById("student-major")
+            ?.textContent?.trim();
+          if (name) {
+            document.getElementById("top-student-name") &&
+              (document.getElementById("top-student-name").textContent = name);
+            document.getElementById("right-student-name") &&
+              (document.getElementById("right-student-name").textContent =
+                name);
+          }
+          if (major) {
+            document.getElementById("right-student-major") &&
+              (document.getElementById("right-student-major").textContent =
+                major);
+          }
+        };
+        setTimeout(syncNames, 600);
+        setTimeout(syncNames, 1200);
+
+        // Quick navigation buttons
+        document.querySelectorAll("[data-go]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-go");
+            const link = document.querySelector(
+              `.sidebar nav ul li a[href="#${id}"]`
+            );
+            if (link) link.click();
+          });
+        });
+
+        // Search highlight
+        const input = document.getElementById("dashSearch");
+        if (input) {
+          input.addEventListener("input", () => {
+            const q = input.value.trim().toLowerCase();
+            document.querySelectorAll("h2,h3").forEach((h) => {
+              const hit = q && h.textContent.toLowerCase().includes(q);
+              h.classList.toggle("hit", !!hit);
+            });
+          });
+        }
+
+        // ======================
+        // Calendar navigation
+        // ======================
+        const cal = document.getElementById("miniCalendar");
+        const label = document.getElementById("calendarLabel");
+        const prevBtn = document.getElementById("calPrev");
+        const nextBtn = document.getElementById("calNext");
+        const dayLabel = document.getElementById("calendarDayLabel");
+        const reminderList = document.getElementById("calendarReminderList");
+        const newNoteBtn = document.getElementById("calendarNewNoteBtn");
+        const noteForm = document.getElementById("calendarNoteForm");
+        const noteIdInput = document.getElementById("calendarNoteId");
+        const noteDateInput = document.getElementById("calendarNoteDate");
+        const noteTitleInput = document.getElementById("calendarNoteTitle");
+        const noteTextInput = document.getElementById("calendarNoteText");
+        const noteTimeInput = document.getElementById("calendarReminderTime");
+        const noteDoneInput = document.getElementById("calendarNoteDone");
+        const cancelNoteBtn = document.getElementById("calendarCancelNoteBtn");
+        const saveNoteBtn = document.getElementById("calendarSaveNoteBtn");
+
+        let calOffset = 0;
+        let selectedDateIso = null;
+        let notesByDate = new Map();
+        let notesById = new Map();
+        let isCalendarBusy = false;
+        let calendarRenderToken = 0;
+
+        const pad2 = (n) => String(n).padStart(2, "0");
+        const escapeHtml = (s) =>
+          String(s ?? "")
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;");
+        const dateToIso = (d) =>
+          `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+        const isoFromParts = (y, m, day) => `${y}-${pad2(m + 1)}-${pad2(day)}`;
+        const monthKey = (y, m) => `${y}-${pad2(m + 1)}`;
+        const todayIso = () => dateToIso(new Date());
+        selectedDateIso = todayIso();
+
+        function prettyDate(iso) {
+          const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+          if (!m) return iso || "";
+          const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+          return d.toLocaleDateString(undefined, {
+            weekday: "short",
+            month: "short",
+            day: "numeric",
+            year: "numeric",
+          });
+        }
+
+        async function calendarApi(url, options = {}) {
+          const res = await fetch(url, {
+            credentials: "include",
+            headers: {
+              ...(options.method &&
+              options.method !== "GET" &&
+              options.method !== "HEAD"
+                ? { "Content-Type": "application/json" }
+                : {}),
+              ...(options.headers || {}),
+            },
+            ...options,
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            const msg = data?.error || data?.message || "Calendar request failed";
+            throw new Error(msg);
+          }
+          return data;
+        }
+
+        async function loadMonthNotes(year, month) {
+          const key = monthKey(year, month);
+          const data = await calendarApi(
+            `/student/calendar-notes?month=${encodeURIComponent(key)}`
+          );
+          const notes = Array.isArray(data.notes) ? data.notes : [];
+          notesByDate = new Map();
+          notesById = new Map();
+          for (const note of notes) {
+            const iso = String(note.note_date || "");
+            if (!notesByDate.has(iso)) notesByDate.set(iso, []);
+            notesByDate.get(iso).push(note);
+            notesById.set(String(note.note_id), note);
+          }
+          for (const [k, arr] of notesByDate.entries()) {
+            arr.sort((a, b) => {
+              const ta = a.reminder_time || "99:99";
+              const tb = b.reminder_time || "99:99";
+              if (ta !== tb) return ta.localeCompare(tb);
+              return Number(a.note_id || 0) - Number(b.note_id || 0);
+            });
+            notesByDate.set(k, arr);
+          }
+        }
+
+        function setCalendarBusy(state) {
+          isCalendarBusy = !!state;
+          if (saveNoteBtn) saveNoteBtn.disabled = isCalendarBusy;
+          if (newNoteBtn) newNoteBtn.disabled = isCalendarBusy;
+        }
+
+        function closeNoteForm() {
+          if (!noteForm) return;
+          noteForm.classList.add("isHidden");
+          noteIdInput && (noteIdInput.value = "");
+          noteTitleInput && (noteTitleInput.value = "");
+          noteTextInput && (noteTextInput.value = "");
+          noteTimeInput && (noteTimeInput.value = "");
+          noteDoneInput && (noteDoneInput.checked = false);
+          noteDateInput && (noteDateInput.value = selectedDateIso || todayIso());
+          if (saveNoteBtn) saveNoteBtn.textContent = "Save Note";
+        }
+
+        function openNoteForm(note = null) {
+          if (!noteForm) return;
+          noteForm.classList.remove("isHidden");
+          const selected = selectedDateIso || todayIso();
+          noteIdInput && (noteIdInput.value = note ? String(note.note_id) : "");
+          noteDateInput && (noteDateInput.value = note?.note_date || selected);
+          noteTitleInput && (noteTitleInput.value = note?.title || "");
+          noteTextInput && (noteTextInput.value = note?.note_text || "");
+          noteTimeInput && (noteTimeInput.value = note?.reminder_time || "");
+          noteDoneInput && (noteDoneInput.checked = !!note?.is_done);
+          if (saveNoteBtn)
+            saveNoteBtn.textContent = note ? "Update Note" : "Save Note";
+          noteTitleInput && noteTitleInput.focus();
+        }
+
+        function renderReminderList() {
+          if (!reminderList) return;
+          if (dayLabel) {
+            dayLabel.textContent = `Reminders for ${prettyDate(selectedDateIso)}`;
+          }
+
+          const notes = notesByDate.get(selectedDateIso) || [];
+          if (!notes.length) {
+            reminderList.innerHTML = `<div class="listEmpty mutedSmall">No reminders for this day yet.</div>`;
+            return;
+          }
+
+          reminderList.innerHTML = notes
+            .map((note) => {
+              const doneClass = note.is_done ? "done" : "";
+              const time = note.reminder_time
+                ? `<div class="calNoteMeta"><i class="far fa-clock"></i> ${escapeHtml(
+                    note.reminder_time
+                  )}</div>`
+                : `<div class="calNoteMeta">No time reminder</div>`;
+
+              return `
+                <article class="calNoteItem ${doneClass}">
+                  <div class="calNoteMain">
+                    <div class="calNoteTitle">${escapeHtml(note.title)}</div>
+                    ${
+                      note.note_text
+                        ? `<div class="calNoteText">${escapeHtml(note.note_text)}</div>`
+                        : ""
+                    }
+                    ${time}
+                  </div>
+                  <div class="calNoteActions">
+                    <button class="miniBtn" type="button" data-note-id="${note.note_id}" data-action="toggle">${
+                note.is_done ? "Undo" : "Done"
+              }</button>
+                    <button class="miniBtn" type="button" data-note-id="${
+                      note.note_id
+                    }" data-action="edit">Edit</button>
+                    <button class="miniBtn" type="button" data-note-id="${
+                      note.note_id
+                    }" data-action="delete">Delete</button>
+                  </div>
+                </article>
+              `;
+            })
+            .join("");
+        }
+
+        async function renderCalendar(offset) {
+          if (!cal) return;
+          const token = ++calendarRenderToken;
+          const base = new Date();
+          const d = new Date(base.getFullYear(), base.getMonth() + offset, 1);
+          const y = d.getFullYear();
+          const m = d.getMonth();
+
+          const first = new Date(y, m, 1);
+          const last = new Date(y, m + 1, 0);
+          const startDay = first.getDay();
+          const days = last.getDate();
+
+          try {
+            await loadMonthNotes(y, m);
+          } catch (err) {
+            console.error("calendar notes load error:", err);
+            notesByDate = new Map();
+            notesById = new Map();
+            if (reminderList) {
+              reminderList.innerHTML = `<div class="listEmpty mutedSmall">Failed to load reminders.</div>`;
+            }
+          }
+          if (token !== calendarRenderToken) return;
+
+          const currentMonthPrefix = `${y}-${pad2(m + 1)}-`;
+          if (!selectedDateIso || !selectedDateIso.startsWith(currentMonthPrefix)) {
+            const tIso = todayIso();
+            selectedDateIso = tIso.startsWith(currentMonthPrefix)
+              ? tIso
+              : `${currentMonthPrefix}01`;
+          }
+
+          if (label)
+            label.textContent = d.toLocaleString(undefined, {
+              month: "long",
+              year: "numeric",
+            });
+
+          const names = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+          cal.innerHTML = `
+            <div class="calHead">${names
+              .map((n) => `<div class="calDow">${n}</div>`)
+              .join("")}</div>
+            <div class="calGrid"></div>
+          `;
+
+          const grid = cal.querySelector(".calGrid");
+          const cells = [];
+
+          for (let i = 0; i < startDay; i++)
+            cells.push(`<div class="calCell muted"></div>`);
+
+          const today = new Date();
+          for (let day = 1; day <= days; day++) {
+            const iso = isoFromParts(y, m, day);
+            const dayNotes = notesByDate.get(iso) || [];
+            const totalCount = dayNotes.length;
+            const pendingCount = dayNotes.filter((n) => !n.is_done).length;
+            const isToday =
+              day === today.getDate() &&
+              m === today.getMonth() &&
+              y === today.getFullYear();
+            const isSelected = iso === selectedDateIso;
+            cells.push(
+              `<button type="button" class="calCell ${isToday ? "today" : ""} ${
+                isSelected ? "selected" : ""
+              }" data-date="${iso}">
+                <span class="calCellNum">${day}</span>
+                ${
+                  totalCount
+                    ? `<span class="calDot ${
+                        pendingCount === 0 ? "done" : ""
+                      }">${Math.min(totalCount, 9)}</span>`
+                    : ""
+                }
+              </button>`
+            );
+          }
+
+          grid.innerHTML = cells.join("");
+          grid.querySelectorAll("[data-date]").forEach((el) => {
+            el.addEventListener("click", () => {
+              selectedDateIso = el.getAttribute("data-date");
+              noteDateInput && (noteDateInput.value = selectedDateIso);
+              renderCalendar(calOffset);
+            });
+          });
+
+          noteDateInput && (noteDateInput.value = selectedDateIso);
+          renderReminderList();
+        }
+
+        prevBtn &&
+          prevBtn.addEventListener("click", async () => {
+            calOffset -= 1;
+            await renderCalendar(calOffset);
+          });
+        nextBtn &&
+          nextBtn.addEventListener("click", async () => {
+            calOffset += 1;
+            await renderCalendar(calOffset);
+          });
+
+        newNoteBtn &&
+          newNoteBtn.addEventListener("click", () => {
+            if (noteDateInput && !noteDateInput.value) {
+              noteDateInput.value = selectedDateIso || todayIso();
+            }
+            openNoteForm();
+          });
+
+        cancelNoteBtn &&
+          cancelNoteBtn.addEventListener("click", () => {
+            closeNoteForm();
+          });
+
+        noteForm &&
+          noteForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            if (isCalendarBusy) return;
+
+            const noteId = Number(noteIdInput?.value || 0);
+            const payload = {
+              note_date: noteDateInput?.value || selectedDateIso || todayIso(),
+              title: String(noteTitleInput?.value || "").trim(),
+              note_text: String(noteTextInput?.value || "").trim(),
+              reminder_time: noteTimeInput?.value || null,
+              is_done: !!noteDoneInput?.checked,
+            };
+
+            if (!payload.title) {
+              alert("Please enter a note title.");
+              return;
+            }
+
+            setCalendarBusy(true);
+            try {
+              if (noteId > 0) {
+                await calendarApi(`/student/calendar-notes/${noteId}`, {
+                  method: "PUT",
+                  body: JSON.stringify(payload),
+                });
+              } else {
+                await calendarApi(`/student/calendar-notes`, {
+                  method: "POST",
+                  body: JSON.stringify(payload),
+                });
+              }
+
+              selectedDateIso = payload.note_date;
+              closeNoteForm();
+              await renderCalendar(calOffset);
+            } catch (err) {
+              console.error("calendar note save error:", err);
+              alert(err.message || "Failed to save note.");
+            } finally {
+              setCalendarBusy(false);
+            }
+          });
+
+        reminderList &&
+          reminderList.addEventListener("click", async (e) => {
+            const btn = e.target.closest("button[data-action]");
+            if (!btn || isCalendarBusy) return;
+
+            const action = btn.getAttribute("data-action");
+            const noteId = Number(btn.getAttribute("data-note-id") || 0);
+            if (!noteId) return;
+            const note = notesById.get(String(noteId));
+            if (!note) return;
+
+            if (action === "edit") {
+              openNoteForm(note);
+              return;
+            }
+
+            setCalendarBusy(true);
+            try {
+              if (action === "toggle") {
+                await calendarApi(`/student/calendar-notes/${noteId}/toggle`, {
+                  method: "PATCH",
+                });
+                await renderCalendar(calOffset);
+              } else if (action === "delete") {
+                const ok = window.confirm(
+                  "Delete this reminder? This action cannot be undone."
+                );
+                if (!ok) return;
+                await calendarApi(`/student/calendar-notes/${noteId}`, {
+                  method: "DELETE",
+                });
+                closeNoteForm();
+                await renderCalendar(calOffset);
+              }
+            } catch (err) {
+              console.error("calendar note action error:", err);
+              alert(err.message || "Failed to update reminder.");
+            } finally {
+              setCalendarBusy(false);
+            }
+          });
+
+        closeNoteForm();
+        renderCalendar(calOffset);
+
+        // ======================
+        // New Courses cards
+        // ======================
+        const coursesGrid = document.getElementById("new-courses-grid");
+        if (coursesGrid) {
+          fetch("/student/courses")
+            .then((r) => r.json())
+            .then((courses) => {
+              const items = Array.isArray(courses) ? courses.slice(0, 3) : [];
+              if (!items.length) {
+                coursesGrid.innerHTML = `<div class="listEmpty mutedSmall">No courses available right now.</div>`;
+                return;
+              }
+              coursesGrid.innerHTML = items
+                .map(
+                  (c) => `
+                <article class="courseCard">
+                  <div class="courseThumb"><i class="fas fa-book"></i></div>
+                  <div class="courseTitle">${
+                    c.title || c.course_title || c.name || c.course_id
+                  }</div>
+                  <div class="courseMeta">
+                    <span>${
+                      c.department_name || c.department || "Department"
+                    }</span>
+                    <span>•</span>
+                    <span>${c.credits ?? "?"} credits</span>
+                  </div>
+                  <button class="btn btn--ghost courseBtn" type="button" data-go="course-registration">
+                    Register <i class="fas fa-arrow-right"></i>
+                  </button>
+                </article>
+              `
+                )
+                .join("");
+              coursesGrid.querySelectorAll("[data-go]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                  const link = document.querySelector(
+                    `.sidebar nav ul li a[href="#course-registration"]`
+                  );
+                  if (link) link.click();
+                });
+              });
+            })
+            .catch(() => {
+              coursesGrid.innerHTML = `<div class="listEmpty mutedSmall">Failed to load courses.</div>`;
+            });
+        }
+
+        // ======================
+        // My Courses progress + Upcoming tasks
+        // Uses your backend:
+        //   GET /student/enrollments?filter=current
+        //   GET /student/assignments/:sectionId
+        //   GET /student/exams/
+        // ======================
+        window.goSection = function (id) {
+          const target = document.getElementById(id);
+          if (!target) return;
+                
+          window.location.hash = `#${id}`;
+                
+          const link = document.querySelector(`.sidebar nav ul li a[href="#${id}"]`);
+          if (link) {
+            link.click();
+          } else {
+            document
+              .querySelectorAll("main section")
+              .forEach((s) => s.classList.remove("active"));
+            target.classList.add("active");
+          }
+        
+          requestAnimationFrame(() => {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        };
+
+        const myCourses = document.getElementById("my-courses-list");
+        const upcoming = document.getElementById("upcomingList");
+
+        const toDate = (v) => {
+          const d = new Date(v);
+          return isNaN(d.getTime()) ? null : d;
+        };
+
+        const fmtDue = (d) =>
+          d.toLocaleString(undefined, { month: "short", day: "2-digit" });
+
+        if (upcoming) {
+          upcoming.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-go]");
+          if (!btn) return;
+          const id = btn.getAttribute("data-go");
+          
+          if (id && window.goSection) window.goSection(id);
+          });
+        }
+
+        async function loadDashboardProgressAndTasks() {
+          try {
+            const url = new URL("/student/enrollments", window.location.origin);
+            url.searchParams.set("filter", "current");
+            const enrollments = await fetch(url).then((r) => r.json());
+            const rows = Array.isArray(enrollments) ? enrollments : [];
+
+            if (!rows.length) {
+              myCourses &&
+                (myCourses.innerHTML = `<div class="listEmpty mutedSmall">No current enrollments.</div>`);
+              upcoming &&
+                (upcoming.innerHTML = `<div class="listEmpty mutedSmall">No upcoming tasks.</div>`);
+              return;
+            }
+
+            // Fetch assignments per section
+            const bySection = new Map();
+            await Promise.all(
+              rows.map(async (e) => {
+                try {
+                  const res = await fetch(
+                    `/student/assignments/${e.section_id}`
+                  );
+                  const json = await res.json();
+                  const assignments = json?.assignments || [];
+                  bySection.set(e.section_id, assignments);
+                } catch {
+                  bySection.set(e.section_id, []);
+                }
+              })
+            );
+
+            // Render My Courses with progress
+            if (myCourses) {
+              myCourses.innerHTML = rows
+                .slice(0, 6)
+                .map((e) => {
+                  const a = bySection.get(e.section_id) || [];
+                  const total = a.length;
+                  const submitted = a.filter(
+                    (x) => x.submitted_at || x.file_path
+                  ).length;
+                  const pct = total ? Math.round((submitted / total) * 100) : 0;
+
+                  const schedule = e.day_of_week
+                    ? `${e.day_of_week} ${e.start_time}-${e.end_time}`
+                    : "TBA";
+
+                  return `
+                  <div class="courseRow">
+                    <div class="rowMain">
+                      <div class="rowTitle">${e.course_title || "Course"}</div>
+                      <div class="rowSub mutedSmall">${
+                        e.professor_name || "TBA"
+                      } • ${e.semester || "Current"} • ${schedule}</div>
+
+                      <div class="progressWrap">
+                        <div class="progressTop">
+                          <span class="mutedSmall">Progress</span>
+                          <span class="mutedSmall">${submitted}/${total} submitted</span>
+                        </div>
+                        <div class="progressTrack">
+                          <div class="progressBar" style="width:${pct}%"></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="rowRight">
+                      <div class="pctBadge">${pct}%</div>
+                      <button class="miniBtn" type="button" data-go="my-enrollments">
+                        Details <i class="fas fa-arrow-right"></i>
+                      </button>
+                    </div>
+                  </div>
+                `;
+                })
+                .join("");
+
+              myCourses.querySelectorAll("[data-go]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                  const link = document.querySelector(
+                    `.sidebar nav ul li a[href="#my-enrollments"]`
+                  );
+                  if (link) link.click();
+                });
+              });
+            }
+
+            // Build Upcoming tasks (unsubmitted + due in future)
+            const now = new Date();
+            const tasks = [];
+
+            rows.forEach((e) => {
+              const a = bySection.get(e.section_id) || [];
+              a.forEach((x) => {
+                const due = toDate(x.due_date);
+                const submitted = !!(x.submitted_at || x.file_path);
+                if (
+                  due &&
+                  due >=
+                    new Date(
+                      now.getFullYear(),
+                      now.getMonth(),
+                      now.getDate()
+                    ) &&
+                  !submitted
+                ) {
+                  tasks.push({
+                    due,
+                    course: e.course_title || "Course",
+                    title: x.title || "Assignment",
+                    section_id: e.section_id,
+                  });
+                }
+              });
+            });
+
+            tasks.sort((a, b) => a.due - b.due);
+
+            upcoming.innerHTML = `<div class="listEmpty mutedSmall" style="min-width: 56px;
+  text-align: center;
+  font-weight: 950;
+  font-size: 12px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(245, 166, 35, 0.3);
+  background: rgba(245, 166, 35, 0.12);
+  color: rgba(245, 166, 35, 0.95);""> UPCOMMING HOMEWORKS </div>`;
+
+            if (upcoming) {
+              const top = tasks.slice(0, 6);
+              if (!top.length) {
+                upcoming.innerHTML += `<div class="listEmpty mutedSmall"> No upcoming homeworks </div>`;
+              } else {
+                upcoming.innerHTML += top
+                  .map(
+                    (t) => `
+                  <div class="taskItem">
+                    <div class="taskLeft">
+                      <div class="dueBadge">${fmtDue(t.due)}</div>
+                      <div class="taskMeta">
+                        <div class="taskTitle">${t.title}</div>
+                        <div class="taskSub mutedSmall">${t.course}</div>
+                      </div>
+                    </div>
+                    <button class="miniBtn" type="button" data-go="grades">
+                      Open <i class="fas fa-arrow-right"></i>
+                    </button>
+                  </div>
+                `
+                  )
+                  .join("");
+              }
+            }
+            upcoming.innerHTML += `<div class="listEmpty mutedSmall" style=" min-width: 56px;
+              text-align: center;
+              font-weight: 950;
+              font-size: 12px;
+              padding: 8px 10px;
+              border-radius: 14px;
+              border: 1px solid rgba(245, 166, 35, 0.3);
+              background: rgba(245, 166, 35, 0.12);
+              color: rgba(245, 166, 35, 0.95);
+                "> UPCOMMING EXAMS </div>`;
+            ////////////// added by melika ////////////////////////// added by melika ////////////
+            const upcomingExam = await fetch("/student/exams").then((r) =>
+              r.json()
+            );
+            var upcoming2 = [];
+            upcomingExam.exams.forEach((ee) => {
+              console.log(ee,"vv");
+              if (ee.category == "upcomig" || ee.category == "available") {
+                upcoming2.push(ee);
+              }
+            });
+            upcomingExam.exams = upcoming2;
+            upcomingExam.exams.sort((a, b) => a.start_at - b.start_at);
+            if (!upcomingExam.exams.length) {
+              upcoming.innerHTML += `<div class=" listEmpty mutedSmall" >No upcoming exams</div>`;
+            }
+            upcomingExam.exams.forEach((upcomingE) => {
+              if (!upcomingE.submitted_at) {
+                upcoming.innerHTML += `
+                  <div class="taskItem">
+                    <div class="taskLeft">
+                      <div class="dueBadge">${fmtDue(upcomingE.start_at)}</div>
+                      <div class="taskMeta">
+                        <div class="taskTitle">${upcomingE.title}</div>
+                        <div class="taskSub mutedSmall">${
+                          upcomingE.course_title
+                        }</div>
+                      </div>
+                    </div>
+                    <button class="miniBtn" type="button" onclick="window.location.href='./student_exams.html'">
+                      Open <i class="fas fa-arrow-right"></i>
+                    </button>
+                  </div>
+                `;
+
+              }
+            });
+            ////////////// added by melika ////////////
+          } catch (err) {
+            console.error(err);
+            myCourses &&
+              (myCourses.innerHTML = `<div class="listEmpty mutedSmall">Failed to load enrollments.</div>`);
+            upcoming &&
+              (upcoming.innerHTML = `<div class="listEmpty mutedSmall">Failed to load upcoming tasks.</div>`);
+          }
+        }
+
+        loadDashboardProgressAndTasks();
+      });
+
+    </script>
+    <!-- --------------  INSERT THIS SCRIPT AFTER THE EXISTING SCRIPTS -------------- -->
+    <script>
+      (() => {
+       
+        const DONUT_SELECTOR = ".donut"; 
+        const DONUT_VALUE = ".donutValue"; 
+        const LEGEND_ROOT = ".legend";
+        const DEFAULT_STUDY_MIN = 240; 
+
+       
+        const timeToMin = (t) => {
+          const [h, m] = t.split(":").map(Number);
+          return h * 60 + m;
+        };
+
+        // تبدیل دقیقه به رشته «Xh Ym»
+        const minToHuman = (m) => {
+          const h = Math.trunc(m / 60);
+          const mm = m % 60;
+          return `${h}h ${mm}m`;
+        };
+
+       
+        const WEEK_MAP = {
+          0: "Sunday",
+          1: "Monday",
+          2: "Tuesday",
+          3: "Wednesday",
+          4: "Thursday",
+          5: "Friday",
+          6: "Saturday",
+        };
+
+        
+        async function fetchTodayEnrollments() {
+          const resp = await fetch("/student/enrollments?filter=current", {
+            credentials: "include",
+          });
+          if (!resp.ok) throw new Error("Unable to load enrollments");
+          const all = await resp.json();
+
+          
+          const todayKey = WEEK_MAP[new Date().getDay()];
+
+          
+          return all.filter((e) => e.day_of_week === todayKey);
+        }
+
+        
+        async function renderLearningDonut() {
+          const enrollments = await fetchTodayEnrollments();
+
+          
+          if (enrollments.length === 0) {
+            document.querySelector(DONUT_VALUE).textContent =
+              minToHuman(DEFAULT_STUDY_MIN);
+            const legend = document.querySelector(LEGEND_ROOT);
+            legend.innerHTML = ` <diV>
+                        <span class="dot" style="background: #eaeaea;"> </span> 
+                        NO CLASS TODAY
+                      </diV>`;
+            document.querySelector(DONUT_SELECTOR).style.background = "#eaeaea";
+            return;
+          }
+
+          
+          const lessons = enrollments.map((e, idx) => {
+            const dur = timeToMin(e.end_time) - timeToMin(e.start_time);
+            const hue = Math.round((idx * 360) / enrollments.length); 
+            return {
+              title: e.course_title,
+              minutes: Math.max(dur, 0),
+              color: `hsl(${hue},70%,55%)`,
+            };
+          });
+
+          const totalClassMin = lessons.reduce((s, l) => s + l.minutes, 0);
+          const baseMinutes = totalClassMin; 
+          
+          document.querySelector(DONUT_VALUE).textContent =
+            minToHuman(baseMinutes);
+
+          let acc = 0;
+          const gradientParts = lessons.map((l) => {
+            const start = acc;
+            const end = acc + (l.minutes / baseMinutes) * 100;
+            acc = end;
+            return `${l.color} ${start}% ${end}%`;
+          });
+          const gradient = `conic-gradient(${gradientParts.join(", ")})`;
+
+          const donut = document.querySelector(DONUT_SELECTOR);
+          donut.style.background = gradient;
+          donut.style.borderRadius = "50%";
+          donut.style.position = "relative";
+
+          const legend = document.querySelector(LEGEND_ROOT);
+          if (legend) {
+            legend.innerHTML = lessons
+              .map(
+                (l) => `
+                <div class="legItem">
+                        <span class="dot" style="  background: ${l.color};"></span> ${l.title}
+                      </div>
+          
+        `
+              )
+              .join("");
+          }
+        }
+        document.addEventListener("DOMContentLoaded", () => {
+          renderLearningDonut().catch((err) =>
+            console.error("LearningDonut error:", err)
+          );
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Environment & secrets (keep .env.example)
+.env
+website/server/.env
+
+# Database backups & dumps
+*.backup
+*.sql
+finalbackup.backup
+
+# Large user-uploaded submissions (keep public demo certificates)
+website/server/uploads/submissions/
+
+# macOS & OS files
+.DS_Store
+__MACOSX/
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor / IDE
+.vscode/
+.idea/*.mp4
+
+*.mp4
+website/server/uploads/submissions/
+docs/uploads/submissions/

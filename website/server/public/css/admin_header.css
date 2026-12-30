@@ -1,0 +1,417 @@
+/* =========================
+   ADMIN HEADER (adopts header.js markup)
+   Paste at END of admin.css
+========================= */
+
+:root { --adminHeaderH: 64px; }
+
+/* Header shell */
+.nav.nav--admin{
+  height: var(--adminHeaderH);
+  position: sticky;
+  top: 0;
+  z-index: 6000;
+  background: #1e293b;                 /* admin sidebar color */
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+
+  /* vars used by header dropdown css */
+  --accent: #2563eb;
+  --text: #fff;
+  --muted: rgba(255,255,255,0.72);
+  --border: rgba(255,255,255,0.14);
+  --shadow: 0 14px 30px rgba(0,0,0,0.22);
+}
+
+.nav.nav--admin .nav__inner{
+  height: 100%;
+  position: relative;                   /* needed for mobile menu absolute */
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 14px;
+  padding: 0 18px;
+}
+
+/* IMPORTANT: your admin.css has global button styles. Override them only in header */
+.nav.nav--admin button{
+  margin-top: 0 !important;
+  background: transparent !important;
+  color: inherit !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+/* Brand */
+.nav.nav--admin .brand{
+  color:#fff;
+  text-decoration:none;
+  font-weight:900;
+  letter-spacing:.4px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+.nav.nav--admin .brand__accent{ color:#2563eb; }
+
+/* Links */
+.nav.nav--admin .nav__links{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.nav.nav--admin .nav__links > a {
+  color: var(--text);
+  text-decoration: none;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 13px;
+  opacity: 0.92;
+}
+
+.nav.nav--admin .nav__links > a:hover{
+  background:#334155;
+  opacity:1;
+}
+
+/* Auth area */
+.nav.nav--admin .nav__auth{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+
+/* Login/Register buttons */
+.nav.nav--admin .nav__btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:10px 12px;
+  border-radius:8px;
+  background:#2563eb;
+  color:#fff !important;
+  font-weight:800;
+  font-size:13px;
+  text-decoration:none;
+}
+.nav.nav--admin .nav__btn:hover{ filter: brightness(.95); }
+.nav.nav--admin .nav__btn--ghost{
+  background:transparent;
+  border:2px solid #2563eb;
+}
+
+/* Icon buttons sizing (cart + account + burger) */
+.nav.nav--admin .nav__iconBtn,
+.nav.nav--admin .account__btn,
+.nav.nav--admin .nav__burger{
+  width:42px;
+  height:40px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:8px;
+}
+
+/* Cart button */
+.nav.nav--admin .nav__iconBtn{
+  border:2px solid #2563eb;
+  background:transparent;
+  color:#fff;
+  opacity:.92;
+}
+.nav.nav--admin .nav__iconBtn:hover{ opacity:1; }
+
+/* Burger (hidden on desktop) */
+.nav.nav--admin .nav__burger{
+  display:none;
+  cursor:pointer;
+}
+.nav.nav--admin .nav__burger:hover{
+  background:#334155 !important;
+}
+
+/* SVG icon size FIX */
+.nav.nav--admin .nav__iconBtn svg,
+.nav.nav--admin .account__btn svg,
+.nav.nav--admin .nav__burger svg{
+  width:20px !important;
+  height:20px !important;
+  display:block;
+}
+
+/* =========================
+   Account dropdown (YOUR header.js markup)
+   Fix: menu NOT always visible
+   -> remove hover-open, use .open only
+========================= */
+
+.nav.nav--admin .account{
+  position: relative;
+  display:inline-flex;
+  align-items:center;
+}
+
+.nav.nav--admin .account__btn{
+  border:2px solid var(--accent) !important;
+  background:transparent !important;
+  color:var(--text) !important;
+  opacity:.92;
+  cursor:pointer;
+}
+.nav.nav--admin .account__btn:hover{
+  opacity:1;
+  background: rgba(255,255,255,0.06) !important;
+}
+
+/* default hidden */
+.nav.nav--admin .account__menu{
+  position:absolute;
+  right:0;
+  top:100%;
+  margin-top:10px;
+  width:260px;
+  border-radius:14px;
+  background: rgba(30,41,59,0.98);
+  border:1px solid rgba(255,255,255,0.10);
+  box-shadow: var(--shadow);
+  padding:10px;
+  z-index:9999;
+
+  opacity:0;
+  transform: translateY(-6px);
+  pointer-events:none;
+  transition: opacity .15s ease, transform .15s ease;
+}
+
+/* open ONLY with JS class */
+.nav.nav--admin .account.open .account__menu{
+  opacity:1;
+  transform: translateY(0);
+  pointer-events:auto;
+}
+
+/* KILL hover-open behavior from your shared header css */
+.nav.nav--admin .account:hover .account__menu,
+.nav.nav--admin .account__menu:hover{
+  opacity:0 !important;
+  transform: translateY(-6px) !important;
+  pointer-events:none !important;
+}
+
+/* Menu content */
+.nav.nav--admin .account__top{
+  padding:10px;
+  border-bottom:1px solid rgba(255,255,255,0.10);
+  margin-bottom:8px;
+}
+.nav.nav--admin .account__name{
+  color:var(--text);
+  font-weight:900;
+  font-size:13px;
+  letter-spacing:.4px;
+}
+.nav.nav--admin .account__role{
+  margin-top:4px;
+  color:var(--muted);
+  font-weight:800;
+  font-size:12px;
+  text-transform:capitalize;
+}
+
+.nav.nav--admin .account__item{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 10px;
+  border-radius:12px;
+  border:1px solid transparent;
+  background:transparent;
+  color:var(--text);
+  text-decoration:none;
+  font-weight:800;
+  font-size:13px;
+  cursor:pointer;
+}
+.nav.nav--admin .account__item:hover{
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.06);
+}
+.nav.nav--admin .account__dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(37,99,235,0.20);
+}
+.nav.nav--admin .account__item--danger{
+  color: rgba(255,120,120,0.98);
+}
+
+/* Mobile menu */
+@media (max-width: 900px){
+  .nav.nav--admin .nav__burger{ display:inline-flex; }
+
+  .nav.nav--admin .nav__links{
+    display:none;
+    position:absolute;
+    left:12px;
+    right:12px;
+    top: calc(var(--adminHeaderH) - 6px);
+    background:#1e293b;
+    border:1px solid rgba(255,255,255,0.10);
+    border-radius:12px;
+    padding:10px;
+    flex-direction:column;
+    align-items:stretch;
+    gap:8px;
+    z-index:7000;
+  }
+  .nav.nav--admin .nav__links.open{ display:flex; }
+  .nav.nav--admin .nav__links > a{ padding:12px; }
+
+  .nav.nav--admin .nav__auth{
+    justify-content:flex-start;
+    padding-top:6px;
+  }
+}
+
+/* Sidebar sticky offset below header */
+.sidebar{
+  position: sticky;
+  top: var(--adminHeaderH);
+  height: calc(100vh - var(--adminHeaderH));
+  overflow-y: auto;
+}
+.nav__btn {
+  border: 2px solid var(--accent);
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+.nav__btn--ghost {
+  background: transparent;
+}
+/* ===== Header only (extracted) ===== */
+
+/* Variables used by header styles */
+:root {
+  --text: #eef3ff;
+  --muted: rgba(238, 243, 255, 0.72);
+  --accent: white;
+  --border: rgba(255, 255, 255, 0.1);
+}
+
+/* NAV */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: #1e293b;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  font-size: 24px;
+}
+
+.brand__accent {
+  color: var(--accent);
+}
+
+.nav__links {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.nav__links a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.6px;
+  opacity: 0.92;
+}
+
+.nav__links a:hover {
+  opacity: 1;
+}
+
+.nav__links a.active {
+  border: 2px solid var(--accent);
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.nav__btn {
+  border: 2px solid var(--accent);
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.nav__btn--ghost {
+  background: transparent;
+}
+
+.nav__burger {
+  display: none;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 18px;
+}
+
+/* Responsive (mobile menu) */
+@media (max-width: 760px) {
+  .nav__burger {
+    display: block;
+  }
+  .nav__links {
+    display: none;
+    position: absolute;
+    top: 62px;
+    left: 12px;
+    right: 12px;
+    background: rgba(8, 26, 51, 0.96);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .nav__links.open {
+    display: flex;
+  }
+}
+.account__btn {
+  margin-top: 0px;
+  padding: 0;
+}
+* {
+    box-sizing: border-box;
+}

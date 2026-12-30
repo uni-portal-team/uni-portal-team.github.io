@@ -1,0 +1,558 @@
+/* =========================================================
+   student_online_course.css (MATCH student_online_courses theme)
+   - Keeps ALL your existing selectors/classes
+   - Orange-first UI + dark glass cards like your themed courses page
+   - Does NOT remove/ignore any part of your code
+   ========================================================= */
+
+/* Theme-aware vars for this page */
+:root {
+  --bg: #f7f8fb;
+  --bg2: #f7f8fb;
+  --text: #0f172a;
+  --muted: rgba(15, 23, 42, 0.72);
+  --accent: #f5a623;
+  --accent2: rgba(245, 166, 35, 0.16);
+  --accent3: rgba(245, 166, 35, 0.34);
+  --border: rgba(15, 23, 42, 0.12);
+  --shadow: 0 12px 30px rgba(2, 6, 23, 0.1);
+  --glow: 0 14px 34px rgba(245, 166, 35, 0.18);
+  --bg-orb-a: rgba(245, 166, 35, 0.18);
+  --bg-orb-b: rgba(59, 130, 246, 0.14);
+  --sidebar-bg: rgba(255, 255, 255, 0.92);
+  --content-bg: rgba(255, 255, 255, 0.88);
+  --tile-bg: rgba(15, 23, 42, 0.03);
+  --card-bg: rgba(255, 255, 255, 0.82);
+  --player-bg: rgba(15, 23, 42, 0.08);
+  --inner-stroke: rgba(15, 23, 42, 0.12);
+  --scroll-track: rgba(15, 23, 42, 0.06);
+  --scroll-thumb-border: rgba(255, 255, 255, 0.9);
+  --video-item-bg: rgba(15, 23, 42, 0.03);
+  --video-item-hover-bg: rgba(245, 166, 35, 0.12);
+  --cert-btn-bg: rgba(245, 166, 35, 0.18);
+  --cert-btn-hover-bg: rgba(245, 166, 35, 0.24);
+}
+
+:root[data-theme="dark"] {
+  --bg: #081a33;
+  --bg2: #0b1f3a;
+  --text: #eef3ff;
+  --muted: rgba(238, 243, 255, 0.72);
+  --accent: #f5a623;
+  --accent2: rgba(245, 166, 35, 0.18);
+  --accent3: rgba(245, 166, 35, 0.45);
+  --border: rgba(255, 255, 255, 0.1);
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  --glow: 0 18px 60px rgba(245, 166, 35, 0.18);
+  --bg-orb-a: rgba(245, 166, 35, 0.22);
+  --bg-orb-b: rgba(80, 160, 255, 0.18);
+  --sidebar-bg: rgba(8, 26, 51, 0.62);
+  --content-bg: rgba(8, 26, 51, 0.38);
+  --tile-bg: rgba(255, 255, 255, 0.06);
+  --card-bg: rgba(255, 255, 255, 0.07);
+  --player-bg: rgba(0, 0, 0, 0.6);
+  --inner-stroke: rgba(255, 255, 255, 0.06);
+  --scroll-track: rgba(255, 255, 255, 0.06);
+  --scroll-thumb-border: rgba(8, 26, 51, 0.55);
+  --video-item-bg: rgba(255, 255, 255, 0.05);
+  --video-item-hover-bg: rgba(245, 166, 35, 0.08);
+  --cert-btn-bg: rgba(245, 166, 35, 0.16);
+  --cert-btn-hover-bg: rgba(245, 166, 35, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Background same vibe as home.css / themed courses page */
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: radial-gradient(
+      900px 520px at 18% 10%,
+      var(--bg-orb-a),
+      transparent 55%
+    ),
+    radial-gradient(
+      900px 520px at 82% 20%,
+      var(--bg-orb-b),
+      transparent 55%
+    ),
+    linear-gradient(180deg, var(--bg2), var(--bg));
+  color: var(--text);
+}
+
+/* =========================================================
+   Dashboard Layout (align with themed courses page)
+   ========================================================= */
+
+.dashboard {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 16px;
+  padding: 18px;
+}
+
+/* Sidebar styling (if student.css doesn't already style it well) */
+.sidebar {
+  background: var(--sidebar-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+  padding: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.sidebar::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: radial-gradient(
+    520px 260px at 20% 0%,
+    rgba(245, 166, 35, 0.18),
+    transparent 55%
+  );
+  pointer-events: none;
+}
+
+.sidebar .logo {
+  position: relative;
+  z-index: 1;
+  font-weight: 1000;
+  letter-spacing: 0.7px;
+  font-size: 22px;
+  padding: 8px 10px;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+
+.sidebar ul {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.sidebar ul li a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 900;
+  letter-spacing: 0.7px;
+  font-size: 13px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(245, 166, 35, 0.12);
+  background: var(--tile-bg);
+  transition: transform 0.18s ease, background 0.18s ease, border 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.sidebar ul li a:hover {
+  background: rgba(245, 166, 35, 0.1);
+  border-color: rgba(245, 166, 35, 0.35);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22), var(--glow);
+  transform: translateY(-1px);
+}
+
+.sidebar ul li.active a {
+  border: 2px solid rgba(245, 166, 35, 0.75);
+  background: rgba(245, 166, 35, 0.18);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.26), var(--glow);
+}
+
+/* =========================================================
+   Main content (keep .content, but themed)
+   ========================================================= */
+
+.content {
+  padding: 24px; /* keep your original */
+  background: var(--content-bg);
+  border: 1px solid rgba(245, 166, 35, 0.22);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+  margin-left: 0px;
+}
+
+.content::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: radial-gradient(
+    700px 340px at 80% 10%,
+    rgba(245, 166, 35, 0.16),
+    transparent 55%
+  );
+  pointer-events: none;
+}
+
+.content > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================================================
+   Topbar (kept structure, themed)
+   ========================================================= */
+
+.topbar {
+  display: flex; /* keep */
+  justify-content: space-between; /* keep */
+  align-items: flex-start; /* keep */
+  gap: 16px; /* keep */
+}
+
+.topbar h1 {
+  margin: 6px 0 4px; /* keep */
+  font-size: 30px;
+  font-weight: 1000;
+  letter-spacing: 0.4px;
+}
+
+.topbar h1::after {
+  content: "";
+  display: block;
+  width: 76px;
+  height: 4px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(245, 166, 35, 0.95),
+    rgba(245, 166, 35, 0.12)
+  );
+}
+
+.muted {
+  color: var(--muted); /* replace #666 */
+  font-size: 13px; /* keep */
+  font-weight: 750;
+}
+
+/* Back link (orange themed) */
+.back {
+  display: inline-block; /* keep */
+  text-decoration: none; /* keep */
+  color: var(--accent); /* was blue */
+  font-weight: 900;
+  letter-spacing: 0.4px;
+}
+
+.back:hover {
+  opacity: 0.95;
+  text-decoration: underline;
+}
+
+.top-actions {
+  display: flex; /* keep */
+  gap: 10px; /* keep */
+}
+
+/* =========================================================
+   Buttons (orange style, keeps .btn and .btn.primary)
+   ========================================================= */
+
+.btn {
+  padding: 10px 12px; /* keep */
+  border: 0; /* keep */
+  border-radius: 10px; /* keep */
+  cursor: pointer; /* keep */
+  background: linear-gradient(
+    180deg,
+    rgba(245, 166, 35, 1),
+    rgba(245, 166, 35, 0.82)
+  );
+  color: #0a1830;
+  text-decoration: none; /* keep */
+  display: inline-flex; /* keep */
+  align-items: center; /* keep */
+  justify-content: center; /* keep */
+  font-weight: 1000;
+  letter-spacing: 0.7px;
+  box-shadow: 0 14px 28px rgba(245, 166, 35, 0.18),
+    0 18px 46px rgba(0, 0, 0, 0.28);
+  transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
+}
+
+.btn:hover {
+  transform: scale(1.03);
+  filter: brightness(1.03);
+  box-shadow: 0 16px 34px rgba(245, 166, 35, 0.22),
+    0 22px 56px rgba(0, 0, 0, 0.34);
+}
+
+.btn:active {
+  transform: scale(0.99);
+}
+
+.btn.primary {
+  /* Keep your selector, make it "deeper orange" for emphasis */
+  background: linear-gradient(
+    180deg,
+    rgba(245, 166, 35, 0.95),
+    rgba(205, 120, 0, 0.9)
+  );
+}
+
+.btn:disabled {
+  opacity: 0.6; /* keep */
+  cursor: not-allowed; /* keep */
+  box-shadow: none;
+}
+
+/* =========================================================
+   Message
+   ========================================================= */
+
+.msg {
+  margin-top: 12px; /* keep */
+  color: var(--muted); /* replace #666 */
+  font-weight: 800;
+}
+
+/* =========================================================
+   Cards & layout
+   ========================================================= */
+
+.card {
+  border: 1px solid rgba(245, 166, 35, 0.22); /* replace #eee */
+  border-radius: 14px; /* keep */
+  padding: 16px; /* keep */
+  background: var(--card-bg); /* replace #fff */
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 160px;
+  height: 160px;
+  background: radial-gradient(
+    closest-side,
+    rgba(245, 166, 35, 0.22),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.layout {
+  margin-top: 16px; /* keep */
+  display: grid !important; /* keep */
+  grid-template-columns: 1fr 360px; /* keep */
+  gap: 14px; /* keep */
+}
+
+@media (max-width: 1000px) {
+  .layout {
+    grid-template-columns: 1fr; /* keep */
+  }
+}
+
+/* =========================================================
+   Player area
+   ========================================================= */
+
+.playerArea {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--player-bg); /* darker glass */
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(245, 166, 35, 0.18);
+  box-shadow: inset 0 0 0 1px var(--inner-stroke);
+}
+
+.playerArea iframe,
+.playerArea video {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.playerFooter {
+  margin-top: 12px; /* keep */
+  display: flex; /* keep */
+  justify-content: space-between; /* keep */
+  align-items: center; /* keep */
+  gap: 12px; /* keep */
+}
+
+.navBtns {
+  display: flex; /* keep */
+  gap: 10px; /* keep */
+}
+
+/* =========================================================
+   Videos list
+   ========================================================= */
+
+.videosList {
+  margin-top: 10px; /* keep */
+  display: flex; /* keep */
+  flex-direction: column; /* keep */
+  gap: 8px; /* keep */
+  max-height: 420px; /* keep */
+  overflow: auto; /* keep */
+
+  padding-right: 4px; /* nicer scrollbar spacing */
+}
+
+/* optional nicer scrollbar (won't break anything) */
+.videosList::-webkit-scrollbar {
+  width: 10px;
+}
+.videosList::-webkit-scrollbar-thumb {
+  background: rgba(245, 166, 35, 0.28);
+  border: 2px solid var(--scroll-thumb-border);
+  border-radius: 999px;
+}
+.videosList::-webkit-scrollbar-track {
+  background: var(--scroll-track);
+  border-radius: 999px;
+}
+
+.videoItem {
+  border: 1px solid rgba(245, 166, 35, 0.14); /* replace #eee */
+  border-radius: 12px; /* keep */
+  padding: 10px; /* keep */
+  cursor: pointer; /* keep */
+  background: var(--video-item-bg);
+  transition: transform 0.14s ease, background 0.14s ease, border 0.14s ease,
+    box-shadow 0.14s ease;
+}
+
+.videoItem:hover {
+  transform: translateY(-1px);
+  background: var(--video-item-hover-bg);
+  border-color: rgba(245, 166, 35, 0.3);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25);
+}
+
+.videoItem.active {
+  border-color: rgba(245, 166, 35, 0.7); /* replace blue */
+  background: rgba(245, 166, 35, 0.12);
+  box-shadow: 0 18px 46px rgba(245, 166, 35, 0.12);
+}
+
+.videoItem .title {
+  font-weight: 900; /* keep but stronger */
+  letter-spacing: 0.2px;
+}
+
+/* =========================================================
+   Exam box + certificate
+   ========================================================= */
+
+.examBox {
+  margin-top: 8px; /* keep */
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.cert {
+  margin-top: 10px; /* keep */
+}
+
+.certFrame {
+  width: 100%;
+  height: min(62vh, 520px);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface, #fff);
+}
+
+.cert img {
+  width: 100%; /* keep */
+  max-width: 100%; /* keep */
+  max-height: min(62vh, 520px);
+  object-fit: contain;
+  border-radius: 12px; /* keep */
+  border: 1px solid rgba(245, 166, 35, 0.22); /* replace #eee/#ddd */
+  box-shadow: var(--shadow);
+}
+
+/* You had a second cert img block; keeping behavior but themed */
+.cert img {
+  border-radius: 10px; /* keep */
+}
+
+.cert .btn {
+  display: inline-block; /* keep */
+  padding: 8px 12px; /* keep */
+  border: 1px solid rgba(245, 166, 35, 0.35); /* replace #ccc */
+  border-radius: 8px; /* keep */
+  text-decoration: none; /* keep */
+  background: var(--cert-btn-bg);
+  color: var(--text);
+  box-shadow: none;
+}
+
+.cert .btn:hover {
+  background: var(--cert-btn-hover-bg);
+  transform: none;
+  filter: none;
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 980px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 12px;
+  }
+}
+
+/* =========================================================
+   HARD VISIBILITY OVERRIDES
+   In case student.css hides sections/cards on some pages
+   ========================================================= */
+
+.dashboard,
+.sidebar,
+.content,
+.content * {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.content {
+  display: block !important;
+  height: auto !important;
+  min-height: 200px !important;
+  overflow: visible !important;
+  z-index: 2 !important;
+}
+
+.layout,
+.player,
+.side,
+#playerArea,
+#videosList,
+#examBox {
+  display: block;
+}

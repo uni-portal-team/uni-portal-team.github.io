@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  <script src="./js/mockApi.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Professor Dashboard</title>
+
+    <!-- Theme (make professor.css match index/home theme) -->
+    <link rel="stylesheet" href="./css/professor.css" />
+    <link rel="stylesheet" href="./css/chatWidget.css" />
+    <link rel="stylesheet" href="./vendor/fontawesome/css/all.min.css" />
+    <!-- Minimal icons (no emojis) -->
+    <!-- <link
+      rel="stylesheet"
+      href="cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+    /> -->
+    <link rel="stylesheet" href="./css/home.css" />
+    <link rel="stylesheet" href="./css/header.css" />
+    <link rel="stylesheet" href="./css/theme.css" />
+    <script src="./js/header.js" defer></script>
+    <!-- Keep your existing JS files exactly -->
+    <script defer src="./js/professor.js"></script>
+    <script defer src="./js/professor2.js"></script>
+    <script defer src="./js/professorScheduleGrid.js"></script>
+    <script defer src="./js/professorDashboard.js"></script>
+  </head>
+
+  <body class="professor">
+    <div class="wrapper">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sideTop">
+          <div class="profile-summary">
+            <div class="avatar">
+              <i class="fas fa-chalkboard-teacher"></i>
+            </div>
+            <div class="profileText">
+              <h3 id="professor-name">Dr. Professor Name</h3>
+              <p id="professor-dept">Department</p>
+            </div>
+          </div>
+        </div>
+
+        <nav class="sideNav">
+          <ul>
+            <!-- NEW: Dashboard -->
+            <li class="active">
+              <a href="#dashboard">
+                <span class="navIco"><i class="fas fa-th-large"></i></span>
+                Dashboard
+              </a>
+            </li>
+
+            <!-- Keep your old sections -->
+            <li>
+              <a href="#profile">
+                <span class="navIco"><i class="fas fa-user"></i></span>
+                My Profile
+              </a>
+            </li>
+
+            <li>
+              <a href="#teaching-schedule">
+                <span class="navIco"><i class="fas fa-calendar-alt"></i></span>
+                Teaching Schedule
+              </a>
+            </li>
+
+            <li>
+              <a href="#grade-management">
+                <span class="navIco"><i class="fas fa-marker"></i></span>
+                Grade Management
+              </a>
+            </li>
+
+            <li>
+              <a href="#grade-change-logs">
+                <span class="navIco"><i class="fas fa-history"></i></span>
+                Change Logs
+              </a>
+            </li>
+
+            <li>
+              <a href="#assignment-management">
+                <span class="navIco"><i class="fas fa-tasks"></i></span>
+                Assignment Management
+              </a>
+            </li>
+
+            <!-- External pages (no emojis) -->
+            <li>
+              <a onclick="window.location.href='./exam_manager.html'">
+                <span class="navIco"><i class="fas fa-file-alt"></i></span>
+                Exam Manager
+              </a>
+            </li>
+
+            <li>
+              <a
+                onclick="window.location.href='./professor_grading.html'"
+                title="Grade Exams"
+              >
+                <span class="navIco"><i class="fas fa-check-circle"></i></span>
+                Grade Exams
+              </a>
+            </li>
+          </ul>
+
+          <div class="logout-container">
+            <button id="logout-btn" class="btn btn--danger">
+              <i class="fas fa-sign-out-alt"></i>
+              Logout
+            </button>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- Content -->
+      <main class="content">
+        <!-- Topbar (dashboard-like) -->
+          <header class="nav" id="siteHeader">
+      <div class="nav__inner">
+        <a class="brand" href="/">
+          <span class="brand__accent">UNI</span> PORTAL
+        </a>
+
+        <button
+          class="nav__burger"
+          id="burger"
+          aria-label="Open menu"
+          aria-expanded="false"
+        >
+          <!-- burger icon -->
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M4 6h16M4 12h16M4 18h16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+
+        <nav class="nav__links" id="navLinks">
+          <a href="/#home" data-nav="home">HOME</a>
+          <a href="/#features" data-nav="about">ABOUT</a>
+          <a href="/#courses" data-nav="courses">HELP</a>
+          <a href="/#contact" data-nav="contact">CONTACT</a>
+
+          <a href="./shop.html" data-nav="shop">SHOP</a>
+
+          <a class="nav__iconBtn" href="./cart.html" title="Cart" aria-label="Cart">
+            <!-- cart icon -->
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M6 6h15l-2 9H8L6 6Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M6 6 5 3H2"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2ZM18 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"
+                fill="currentColor"
+              />
+            </svg>
+          </a>
+          <button
+            class="themeToggle"
+            id="themeToggle"
+            type="button"
+            aria-label="Toggle theme"
+            title="Toggle theme"
+          >
+            <i class="fas fa-moon" id="themeIcon" aria-hidden="true"></i>
+          </button>
+
+          <!-- AUTH AREA (changes dynamically) -->
+          <div class="nav__auth" id="navAuth">
+            <!-- Logged-out buttons (default; JS will replace if logged in) -->
+            <a href="./login.html" class="nav__btn" id="navLoginBtn">LOGIN</a>
+            <a
+              href="./register.html"
+              class="nav__btn nav__btn--ghost"
+              id="navRegisterBtn"
+              >REGISTER</a
+            >
+          </div>
+        </nav>
+      </div>
+    </header>
+
+        <!-- ===================== -->
+        <!-- NEW DASHBOARD SECTION -->
+        <!-- ===================== -->
+        <section id="dashboard" class="active">
+          <!-- Summary Cards -->
+          <div class="dashGrid" aria-label="Professor summary">
+            <div class="statCard">
+              <div class="statIcon"><i class="fas fa-layer-group"></i></div>
+              <div class="statMeta">
+                <div class="statLabel">Active Sections</div>
+                <div class="statValue" id="kpi-sections">—</div>
+              </div>
+            </div>
+
+            <div class="statCard">
+              <div class="statIcon"><i class="fas fa-user-graduate"></i></div>
+              <div class="statMeta">
+                <div class="statLabel">Total Students</div>
+                <div class="statValue" id="kpi-students">—</div>
+              </div>
+            </div>
+
+            <div class="statCard">
+              <div class="statIcon"><i class="fas fa-tasks"></i></div>
+              <div class="statMeta">
+                <div class="statLabel">Pending Submissions</div>
+                <div class="statValue" id="kpi-submissions">—</div>
+              </div>
+            </div>
+
+            <div class="quickCard">
+              <div class="quickTitle">Quick Actions</div>
+              <div class="quickActions">
+                <button
+                  class="pill"
+                  type="button"
+                  onclick="window.location.href='./exam_manager.html'"
+                >
+                  <i class="fas fa-file-alt"></i> Exams
+                </button>
+                <button
+                  class="pill"
+                  type="button"
+                  onclick="window.location.href='./professor_grading.html'"
+                >
+                  <i class="fas fa-check-circle"></i> Grade
+                </button>
+                <button
+                  class="pill"
+                  type="button"
+                  data-go="assignment-management"
+                >
+                  <i class="fas fa-plus"></i> Assignment
+                </button>
+                <button class="pill" type="button" data-go="teaching-schedule">
+                  <i class="fas fa-calendar-alt"></i> Schedule
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Calendar + Teaching Time Row -->
+          <div class="dashWidgets">
+            <!-- Calendar card -->
+            <div class="card">
+              <div class="cardHead">
+                <h3>Calendar</h3>
+                <span class="chip" id="calChip">This Month</span>
+              </div>
+
+              <div class="cal">
+                <div class="calTop">
+                  <button
+                    class="calBtn"
+                    id="calPrev"
+                    type="button"
+                    aria-label="Previous month"
+                  >
+                    <i class="fas fa-chevron-left"></i>
+                  </button>
+
+                  <div class="calTitle" id="calTitle">—</div>
+
+                  <button
+                    class="calBtn"
+                    id="calNext"
+                    type="button"
+                    aria-label="Next month"
+                  >
+                    <i class="fas fa-chevron-right"></i>
+                  </button>
+                </div>
+
+                <div class="calDow">
+                  <div>Mon</div>
+                  <div>Tue</div>
+                  <div>Wed</div>
+                  <div>Thu</div>
+                  <div>Fri</div>
+                  <div>Sat</div>
+                  <div>Sun</div>
+                </div>
+
+                <div class="calGrid" id="calGrid"></div>
+
+                <div class="calHint">
+                  <span class="hintDot"></span> Teaching day (this semester)
+                </div>
+              </div>
+            </div>
+
+            <!-- Teaching time donut (based on today's classes) -->
+            <div class="card">
+              <div class="cardHead">
+                <h3>Teaching Time</h3>
+                <span class="chip">Today</span>
+              </div>
+
+              <div class="donutWrap">
+                <div class="donut" id="teachDonut" style="--pct: 0">
+                  <div class="donutInner">
+                    <div class="donutValue" id="teachValue">—</div>
+                    <div class="donutLabel">Teaching</div>
+                  </div>
+                </div>
+
+                <div class="legend" id="teachLegend">
+                  <!-- filled by JS: today's classes -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dashboard Rows -->
+          <div class="dashLayout">
+            <div class="dashMain">
+              <!-- Today's Teaching -->
+              <div class="panel">
+                <div class="panelHead">
+                  <h2>Today’s Teaching</h2>
+                  <button
+                    class="ghostLink"
+                    type="button"
+                    data-go="teaching-schedule"
+                  >
+                    Open schedule <i class="fas fa-arrow-right"></i>
+                  </button>
+                </div>
+                <div class="panelBody">
+                  <div id="todaySchedule" class="listGrid">
+                    <div class="listEmpty">Loading today’s classes…</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pending Grading -->
+              <div class="panel">
+                <div class="panelHead">
+                  <h2>Pending Grading</h2>
+                  <button
+                    class="ghostLink"
+                    type="button"
+                    onclick="window.location.href='./professor_grading.html'"
+                  >
+                    Grade exams <i class="fas fa-arrow-right"></i>
+                  </button>
+                </div>
+                <div class="panelBody">
+                  <div id="pendingGrading" class="listGrid">
+                    <div class="listEmpty">Loading pending items…</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <aside class="dashSide">
+              <!-- Upcoming exams -->
+              <div class="panel">
+                <div class="panelHead">
+                  <h2>Upcoming Exams</h2>
+                  <button
+                    class="ghostLink"
+                    type="button"
+                    onclick="window.location.href='./exam_manager.html'"
+                  >
+                    Open <i class="fas fa-arrow-right"></i>
+                  </button>
+                </div>
+                <div class="panelBody">
+                  <div id="upcomingExams" class="sideList">
+                    <div class="listEmpty">Loading exams…</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Recent submissions -->
+              <div class="panel">
+                <div class="panelHead">
+                  <h2>Recent Submissions</h2>
+                  <button
+                    class="ghostLink"
+                    type="button"
+                    data-go="assignment-management"
+                  >
+                    Open <i class="fas fa-arrow-right"></i>
+                  </button>
+                </div>
+                <div class="panelBody">
+                  <div id="recentSubmissions" class="sideList">
+                    <div class="listEmpty">Loading submissions…</div>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ===================== -->
+        <!-- YOUR EXISTING SECTIONS -->
+        <!-- (kept, unchanged IDs) -->
+        <!-- ===================== -->
+
+        <section id="profile">
+          <h2>My Profile</h2>
+          <div class="profile-container">
+            <form id="profile-form" class="profile-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="professor-number">Professor Number</label>
+                  <input type="text" id="professor-number" readonly />
+                </div>
+                <div class="form-group">
+                  <label for="title">Title</label>
+                  <input type="text" id="title" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="department">Department</label>
+                  <input type="text" id="department" readonly />
+                </div>
+                <div class="form-group">
+                  <label for="hire-date">Hire Date</label>
+                  <input type="text" id="hire-date" readonly />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="first-name">First Name*</label>
+                  <input type="text" id="first-name" required />
+                </div>
+                <div class="form-group">
+                  <label for="last-name">Last Name*</label>
+                  <input type="text" id="last-name" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="email">Email*</label>
+                  <input type="email" id="email" required />
+                </div>
+                <div class="form-group">
+                  <label for="phone">Phone</label>
+                  <input type="tel" id="phone" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="date-of-birth">Date of Birth</label>
+                  <input type="date" id="date-of-birth" readonly />
+                </div>
+                <div class="form-group">
+                  <label for="address">Address</label>
+                  <input type="text" id="address" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="office">Office Location</label>
+                  <input type="text" id="office" />
+                </div>
+                <div class="form-group">
+                  <label for="office-hours">Office Hours</label>
+                  <input
+                    type="text"
+                    id="office-hours"
+                    placeholder="e.g. Mon 2-4pm, Wed 10-12pm"
+                  />
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="button" id="cancel-changes">Cancel</button>
+                <button type="submit" id="save-profile">Save Changes</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section id="teaching-schedule">
+          <h2>Teaching Schedule</h2>
+
+          <div class="section-details-container">
+            <h3>All Course Sections</h3>
+            <table id="sections-table">
+              <thead>
+                <tr>
+                  <th>Course</th>
+                  <th>Section</th>
+                  <th>Time</th>
+                  <th>Room</th>
+                  <th>Capacity</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="sections-body"></tbody>
+            </table>
+          </div>
+
+          <h3>This Term Sections Schedule</h3>
+          <div class="schedule-container">
+            <div class="schedule-grid">
+              <div class="grid-header">Time</div>
+              <div class="grid-header">Monday</div>
+              <div class="grid-header">Tuesday</div>
+              <div class="grid-header">Wednesday</div>
+              <div class="grid-header">Thursday</div>
+              <div class="grid-header">Friday</div>
+            </div>
+
+            <!-- keep your time rows exactly -->
+            <div class="schedule-grid">
+              <div class="grid-header">08:00</div>
+              <div class="grid-header" id="8Monday"></div>
+              <div class="grid-header" id="8Tuesday"></div>
+              <div class="grid-header" id="8Wednesday"></div>
+              <div class="grid-header" id="8Thursday"></div>
+              <div class="grid-header" id="8Friday"></div>
+            </div>
+
+            <div class="schedule-grid">
+              <div class="grid-header">09:00</div>
+              <div class="grid-header" id="9Monday"></div>
+              <div class="grid-header" id="9Tuesday"></div>
+              <div class="grid-header" id="9Wednesday"></div>
+              <div class="grid-header" id="9Thursday"></div>
+              <div class="grid-header" id="9Friday"></div>
+            </div>
+
+            <div class="schedule-grid">
+              <div class="grid-header">10:00</div>
+              <div class="grid-header" id="10Monday"></div>
+              <div class="grid-header" id="10Tuesday"></div>
+              <div class="grid-header" id="10Wednesday"></div>
+              <div class="grid-header" id="10Thursday"></div>
+              <div class="grid-header" id="10Friday"></div>
+            </div>
+
+            <div class="schedule-grid">
+              <div class="grid-header">11:00</div>
+              <div class="grid-header" id="11Monday"></div>
+              <div class="grid-header" id="11Tuesday"></div>
+              <div class="grid-header" id="11Wednesday"></div>
+              <div class="grid-header" id="11Thursday"></div>
+              <div class="grid-header" id="11Friday"></div>
+            </div>
+
+            <div class="schedule-grid">
+              <div class="grid-header">12:00</div>
+              <div class="grid-header" id="12Monday"></div>
+              <div class="grid-header" id="12Tuesday"></div>
+              <div class="grid-header" id="12Wednesday"></div>
+              <div class="grid-header" id="12Thursday"></div>
+              <div class="grid-header" id="12Friday"></div>
+            </div>
+
+            <div class="schedule-grid">
+              <div class="grid-header">13:00</div>
+              <div class="grid-header" id="13Monday"></div>
+              <div class="grid-header" id="13Tuesday"></div>
+              <div class="grid-header" id="13Wednesday"></div>
+              <div class="grid-header" id="13Thursday"></div>
+              <div class="grid-header" id="13Friday"></div>
+            </div>
+
+            <div class="schedule-grid">
+              <div class="grid-header">14:00</div>
+              <div class="grid-header" id="14Monday"></div>
+              <div class="grid-header" id="14Tuesday"></div>
+              <div class="grid-header" id="14Wednesday"></div>
+              <div class="grid-header" id="14Thursday"></div>
+              <div class="grid-header" id="14Friday"></div>
+            </div>
+
+            <div class="schedule-grid">
+              <div class="grid-header">15:00</div>
+              <div class="grid-header" id="15Monday"></div>
+              <div class="grid-header" id="15Tuesday"></div>
+              <div class="grid-header" id="15Wednesday"></div>
+              <div class="grid-header" id="15Thursday"></div>
+              <div class="grid-header" id="15Friday"></div>
+            </div>
+
+            <div class="schedule-grid">
+              <div class="grid-header">16:00</div>
+              <div class="grid-header" id="16Monday"></div>
+              <div class="grid-header" id="16Tuesday"></div>
+              <div class="grid-header" id="16Wednesday"></div>
+              <div class="grid-header" id="16Thursday"></div>
+              <div class="grid-header" id="16Friday"></div>
+            </div>
+
+            <div class="schedule-grid">
+              <div class="grid-header">17:00</div>
+              <div class="grid-header" id="17Monday"></div>
+              <div class="grid-header" id="17Tuesday"></div>
+              <div class="grid-header" id="17Wednesday"></div>
+              <div class="grid-header" id="17Thursday"></div>
+              <div class="grid-header" id="17Friday"></div>
+            </div>
+
+            <div class="schedule-grid">
+              <div class="grid-header">18:00</div>
+              <div class="grid-header" id="18Monday"></div>
+              <div class="grid-header" id="18Tuesday"></div>
+              <div class="grid-header" id="18Wednesday"></div>
+              <div class="grid-header" id="18Thursday"></div>
+              <div class="grid-header" id="18Friday"></div>
+            </div>
+
+            <div class="schedule-grid">
+              <div class="grid-header">19:00</div>
+              <div class="grid-header" id="19Monday"></div>
+              <div class="grid-header" id="19Tuesday"></div>
+              <div class="grid-header" id="19Wednesday"></div>
+              <div class="grid-header" id="19Thursday"></div>
+              <div class="grid-header" id="19Friday"></div>
+            </div>
+
+            <div class="schedule-grid">
+              <div class="grid-header">20:00</div>
+              <div class="grid-header" id="20Monday"></div>
+              <div class="grid-header" id="20Tuesday"></div>
+              <div class="grid-header" id="20Wednesday"></div>
+              <div class="grid-header" id="20Thursday"></div>
+              <div class="grid-header" id="20Friday"></div>
+            </div>
+
+            <div class="schedule-grid">
+              <div class="grid-header">21:00</div>
+              <div class="grid-header" id="21Monday"></div>
+              <div class="grid-header" id="21Tuesday"></div>
+              <div class="grid-header" id="21Wednesday"></div>
+              <div class="grid-header" id="21Thursday"></div>
+              <div class="grid-header" id="21Friday"></div>
+            </div>
+
+            <div class="schedule-grid">
+              <div class="grid-header">22:00</div>
+              <div class="grid-header" id="22Monday"></div>
+              <div class="grid-header" id="22Tuesday"></div>
+              <div class="grid-header" id="22Wednesday"></div>
+              <div class="grid-header" id="22Thursday"></div>
+              <div class="grid-header" id="22Friday"></div>
+            </div>
+
+            <div class="schedule-grid">
+              <div class="grid-header">23:00</div>
+              <div class="grid-header" id="23Monday"></div>
+              <div class="grid-header" id="23Tuesday"></div>
+              <div class="grid-header" id="23Wednesday"></div>
+              <div class="grid-header" id="23Thursday"></div>
+              <div class="grid-header" id="23Friday"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="grade-management">
+          <h2>Grade Management</h2>
+
+          <div class="grade-selectors">
+            <div class="form-group">
+              <label for="grade-course-select1">Course:</label>
+              <select id="grade-course-select1">
+                <option value="">Select Course</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="grade-section-select1">Section:</label>
+              <select id="grade-section-select1" disabled>
+                <option value="">Select Section</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="gradebook-container">
+            <table id="gradebook-table">
+              <thead>
+                <tr>
+                  <th>Student Name</th>
+                  <th>Student Number</th>
+                  <th>Grade</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="tbody1"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="grade-change-logs">
+          <h2>Grade Change Logs</h2>
+
+          <div class="log-controls">
+            <div class="form-group">
+              <label for="log-section-select">Select Course Section:</label>
+              <select id="log-section-select" class="form-control">
+                <option value="">Loading sections...</option>
+              </select>
+            </div>
+
+            <div class="export-buttons" style="margin-top: 10px;">
+              <button id="export-csv-btn" class="btn btn-primary" disabled>
+                <i class="fas fa-file-csv"></i> Export as CSV
+              </button>
+              <button id="export-json-btn" class="btn btn-primary" disabled>
+                <i class="fas fa-file-code"></i> Export as JSON
+              </button>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table id="changelog-table" class="table table-striped">
+              <thead class="thead-dark">
+                <tr>
+                  <th>Change Date/Time</th>
+                  <th>Student Number</th>
+                  <th>Student Name</th>
+                  <th>Old Grade</th>
+                  <th>New Grade</th>
+                  <th>Course</th>
+                  <th>Semester</th>
+                  <th>Changed By</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="assignment-management">
+          <h2>Assignment Management</h2>
+
+          <div class="assignment-selectors">
+            <div class="form-group">
+              <label for="assignment-course-select">Course:</label>
+              <select id="assignment-course-select">
+                <option value="">Select Course</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="assignment-section-select">Section:</label>
+              <select id="assignment-section-select" disabled>
+                <option value="">Select Section</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="assignment-actions" style="margin-top: 10px;">
+            <button id="add-assignment-btn" class="btn-primary">
+              Add New Assignment
+            </button>
+          </div>
+
+          <div class="assignments-container">
+            <h3>Current Assignments</h3>
+            <table id="assignments-table">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Due Date</th>
+                  <th>Max Points</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <!-- Assignment Modal -->
+          <div id="assignment-modal" class="modal">
+            <div class="modal-content">
+              <span class="close-modal">&times;</span>
+              <h3>Add New Assignment</h3>
+              <form id="assignment-form">
+                <input type="hidden" id="assignment-section-id" />
+                <div class="form-group">
+                  <label for="assignment-title">Title*</label>
+                  <input type="text" id="assignment-title" required />
+                </div>
+                <div class="form-group">
+                  <label for="assignment-description">Description</label>
+                  <textarea id="assignment-description" rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="assignment-due-date">Due Date*</label>
+                  <input type="date" id="assignment-due-date" required />
+                </div>
+                <div class="form-group">
+                  <label for="assignment-max-points">Max Points*</label>
+                  <input
+                    type="number"
+                    id="assignment-max-points"
+                    min="1"
+                    required
+                  />
+                </div>
+                <div class="form-actions">
+                  <button
+                    type="button"
+                    class="btn-secondary"
+                    id="cancel-assignment"
+                  >
+                    Cancel
+                  </button>
+                  <button type="submit" class="btn-primary">
+                    Save Assignment
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Submissions Modal -->
+          <div id="submissions-modal" class="modal">
+            <div class="modal-content wide-modal">
+              <span class="close-submissions-modal">&times;</span>
+              <h3>Student Submissions</h3>
+              <div class="submissions-container">
+                <table id="submissions-table">
+                  <thead>
+                    <tr>
+                      <th>Student Name</th>
+                      <th>Student Number</th>
+                      <th>Submission Date</th>
+                      <th>File</th>
+                      <th>Score</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./js/chatWidget.js"></script>
+
+    <!-- small helper for dashboard buttons (doesn't modify your JS files) -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        document.body.classList.add("is-loaded");
+
+        // internal jump buttons
+        document.querySelectorAll("[data-go]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-go");
+            const link = document.querySelector(`.sidebar a[href="#${id}"]`);
+            if (link) link.click();
+          });
+        });
+
+        // mirror sidebar name to top chip
+        setTimeout(() => {
+          const name = document
+            .getElementById("professor-name")
+            ?.textContent?.trim();
+          const chip = document.getElementById("top-prof-name");
+          if (name && chip) chip.textContent = name;
+        }, 800);
+      });
+    </script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        init().catch(console.error);
+
+        async function init() {
+          // 1) Donut + Today's legend
+          const summary = await api("/professor/dashboard/summary");
+          renderTeachingDonut(summary?.today_classes || []);
+
+          // 2) Calendar teaching-day highlighting based on current semester
+          const cur = await api("/professor/currentSemester").catch(() => ({
+            currentSemester: null,
+          }));
+          const currentSemester = cur?.currentSemester || null;
+
+          const allSections = await api("/professor/sections").catch(() => []);
+          const sections = Array.isArray(allSections) ? allSections : [];
+          const thisSemSections = currentSemester
+            ? sections.filter(
+                (s) => String(s.semester) === String(currentSemester)
+              )
+            : sections;
+
+          const teachingWeekdays = new Set(
+            thisSemSections
+              .map((s) => normalizeDayIndex(s.day_of_week))
+              .filter((x) => x !== null)
+          );
+
+          // 3) Calendar UI
+          calendarInit(teachingWeekdays);
+        }
+
+        async function api(url) {
+          const res = await fetch(url, { credentials: "include" });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok)
+            throw new Error(data?.error || data?.message || "Request failed");
+          return data;
+        }
+
+        /* ---------------------------
+     Teaching donut
+  --------------------------- */
+        function renderTeachingDonut(todayClasses) {
+          const donut = document.getElementById("teachDonut");
+          const valueEl = document.getElementById("teachValue");
+          const legend = document.getElementById("teachLegend");
+
+          if (!donut || !valueEl || !legend) return;
+
+          const classes = Array.isArray(todayClasses) ? todayClasses : [];
+
+          // sum minutes
+          let totalMin = 0;
+          for (const c of classes) {
+            const a = parseTimeToMinutes(c.start_time);
+            const b = parseTimeToMinutes(c.end_time);
+            if (a != null && b != null && b > a) totalMin += b - a;
+          }
+
+          valueEl.textContent = formatHM(totalMin);
+
+          // ✅ If no classes -> empty donut + message
+          if (classes.length === 0 || totalMin === 0) {
+            donut.style.background = `conic-gradient(rgba(255,255,255,.10) 0deg, rgba(255,255,255,.10) 360deg)`;
+            legend.innerHTML = `<div class="listEmpty">No classes today 🎉</div>`;
+            return;
+          }
+
+          // ✅ Build segments proportional to each class duration
+          const colors = [
+            "rgba(245,166,35,.95)",
+            "rgba(34,211,238,.95)",
+            "rgba(124,92,255,.90)",
+            "rgba(34,197,94,.90)",
+            "rgba(255,77,109,.90)",
+            "rgba(255,255,255,.65)",
+          ];
+
+          let startDeg = 0;
+          const stops = [];
+
+          classes.forEach((c, idx) => {
+            const a = parseTimeToMinutes(c.start_time);
+            const b = parseTimeToMinutes(c.end_time);
+            const mins = a != null && b != null && b > a ? b - a : 0;
+
+            const span = (mins / totalMin) * 360;
+            const endDeg = startDeg + span;
+
+            const col = colors[idx % colors.length];
+            stops.push(`${col} ${startDeg}deg ${endDeg}deg`);
+
+            startDeg = endDeg;
+          });
+
+          // fill any tiny rounding remainder
+          if (startDeg < 360) {
+            stops.push(`rgba(255,255,255,.10) ${startDeg}deg 360deg`);
+          }
+
+          // ✅ Apply multi-part donut background
+          donut.style.background = `conic-gradient(${stops.join(",")})`;
+
+          // ✅ Legend includes each class percent based on duration
+          legend.innerHTML = classes
+            .slice(0, 8)
+            .map((c, idx) => {
+              const a = parseTimeToMinutes(c.start_time);
+              const b = parseTimeToMinutes(c.end_time);
+              const mins = a != null && b != null && b > a ? b - a : 0;
+
+              const pct = Math.round((mins / totalMin) * 100);
+              const t = `${fmtTime(c.start_time)}–${fmtTime(c.end_time)}`;
+              const title = `${c.course_title || "Course"}`;
+
+              return `
+          <div class="legItem">
+            <div class="legLeft">
+              <div class="legTitle">
+                <span style="
+                  display:inline-block;width:10px;height:10px;border-radius:999px;
+                  margin-right:8px;vertical-align:middle;background:${
+                    colors[idx % colors.length]
+                  };
+                "></span>
+                ${esc(title)}
+              </div>
+
+            </div>
+          </div>
+        `;
+            })
+            .join("");
+        }
+
+        function parseTimeToMinutes(t) {
+          const s = String(t || "").trim();
+          const m = s.match(/^(\d{1,2}):(\d{2})/);
+          if (!m) return null;
+          const hh = Number(m[1]);
+          const mm = Number(m[2]);
+          if (!Number.isFinite(hh) || !Number.isFinite(mm)) return null;
+          return hh * 60 + mm;
+        }
+
+        function fmtTime(t) {
+          const mins = parseTimeToMinutes(t);
+          if (mins == null) return "—";
+          const hh = String(Math.floor(mins / 60)).padStart(2, "0");
+          const mm = String(mins % 60).padStart(2, "0");
+          return `${hh}:${mm}`;
+        }
+
+        function formatHM(totalMin) {
+          const h = Math.floor(totalMin / 60);
+          const m = totalMin % 60;
+          if (h <= 0) return `${m}m`;
+          return `${h}h ${String(m).padStart(2, "0")}m`;
+        }
+
+        /* ---------------------------
+     Calendar (no libraries)
+  --------------------------- */
+        function calendarInit(teachingWeekdaysSet) {
+          const grid = document.getElementById("calGrid");
+          const title = document.getElementById("calTitle");
+          const prev = document.getElementById("calPrev");
+          const next = document.getElementById("calNext");
+
+          if (!grid || !title || !prev || !next) return;
+
+          let view = new Date();
+          view.setDate(1);
+
+          prev.addEventListener("click", () => {
+            view.setMonth(view.getMonth() - 1);
+            render();
+          });
+
+          next.addEventListener("click", () => {
+            view.setMonth(view.getMonth() + 1);
+            render();
+          });
+
+          render();
+
+          function render() {
+            const y = view.getFullYear();
+            const m = view.getMonth();
+
+            const monthName = view.toLocaleString("en-US", { month: "long" });
+            title.textContent = `${monthName} ${y}`;
+
+            grid.innerHTML = "";
+
+            // Monday-first calendar
+            const first = new Date(y, m, 1);
+            const last = new Date(y, m + 1, 0);
+            const daysInMonth = last.getDate();
+
+            const firstDow = mondayFirstIndex(first.getDay()); // 0..6 (Mon..Sun)
+            const today = new Date();
+
+            // previous month filler
+            const prevLast = new Date(y, m, 0).getDate();
+            for (let i = 0; i < firstDow; i++) {
+              const d = prevLast - (firstDow - 1 - i);
+              const cell = makeDayCell(d, true, teachingWeekdaysSet, y, m - 1);
+              grid.appendChild(cell);
+            }
+
+            // current month days
+            for (let d = 1; d <= daysInMonth; d++) {
+              const date = new Date(y, m, d);
+              const isToday =
+                date.getFullYear() === today.getFullYear() &&
+                date.getMonth() === today.getMonth() &&
+                date.getDate() === today.getDate();
+
+              const cell = makeDayCell(
+                d,
+                false,
+                teachingWeekdaysSet,
+                y,
+                m,
+                isToday
+              );
+              grid.appendChild(cell);
+            }
+
+            // next month filler (to complete the grid)
+            const totalCells = grid.children.length;
+            const add = (7 - (totalCells % 7)) % 7;
+            for (let i = 1; i <= add; i++) {
+              const cell = makeDayCell(i, true, teachingWeekdaysSet, y, m + 1);
+              grid.appendChild(cell);
+            }
+          }
+        }
+
+        function makeDayCell(
+          dayNum,
+          isOut,
+          teachingWeekdaysSet,
+          y,
+          m,
+          isToday = false
+        ) {
+          const cell = document.createElement("div");
+          cell.className =
+            "calDay" + (isOut ? " out" : "") + (isToday ? " today" : "");
+
+          const date = new Date(y, m, dayNum);
+          const wd = mondayFirstIndex(date.getDay()); // Mon..Sun => 0..6
+
+          // highlight teaching weekdays (this semester)
+          if (!isOut && teachingWeekdaysSet.has(wd))
+            cell.classList.add("hasClass");
+
+          cell.textContent = String(dayNum);
+
+          // optional click behavior: show day name in chip
+          cell.addEventListener("click", () => {
+            const chip = document.getElementById("calChip");
+            if (chip)
+              chip.textContent = date.toLocaleDateString("en-US", {
+                weekday: "long",
+              });
+          });
+
+          return cell;
+        }
+
+        // JS: 0=Sun..6=Sat  -> Monday-first: 0=Mon..6=Sun
+        function mondayFirstIndex(jsDay) {
+          return (jsDay + 6) % 7;
+        }
+
+        // normalize DB day_of_week to Monday-first index 0..6
+        function normalizeDayIndex(input) {
+          const s = String(input || "")
+            .trim()
+            .toLowerCase();
+          if (!s) return null;
+
+          // Monday-first indices
+          if (s.startsWith("mon")) return 0;
+          if (s.startsWith("tue")) return 1;
+          if (s.startsWith("wed")) return 2;
+          if (s.startsWith("thu")) return 3;
+          if (s.startsWith("fri")) return 4;
+          if (s.startsWith("sat")) return 5;
+          if (s.startsWith("sun")) return 6;
+
+          return null;
+        }
+
+        function esc(s) {
+          return String(s ?? "")
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#039;");
+        }
+      });
+    </script>
+  </body>
+</html>

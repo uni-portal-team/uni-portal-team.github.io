@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet" href="../css/admin.css" />
+    <link rel="stylesheet" href="../css/header.css" />
+    <link rel="stylesheet" href="../css/admin_header.css" />
+    <script src="../js/admin.js"></script>
+    <script src="../js/header.js" defer></script>
+  </head>
+  <body>
+    <style>
+      
+    </style>
+    <header class="nav" id="siteHeader">
+      <div class="nav__inner">
+        <a class="brand" href="/">
+          <span class="brand__accent">UNI</span> PORTAL
+        </a>
+
+        <button
+          class="nav__burger"
+          id="burger"
+          aria-label="Open menu"
+          aria-expanded="false"
+        >
+          <!-- burger icon -->
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M4 6h16M4 12h16M4 18h16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+
+        <nav class="nav__links" id="navLinks">
+          <a href="/#home" data-nav="home">HOME</a>
+          <a href="/#features" data-nav="about">ABOUT</a>
+          <a href="/#courses" data-nav="courses">HELP</a>
+          <a href="/#contact" data-nav="contact">CONTACT</a>
+
+          <a href="/shop" data-nav="shop">SHOP</a>
+
+          <a class="nav__iconBtn" href="/cart" title="Cart" aria-label="Cart">
+            <!-- cart icon -->
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M6 6h15l-2 9H8L6 6Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M6 6 5 3H2"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2ZM18 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"
+                fill="currentColor"
+              />
+            </svg>
+          </a>
+
+          <!-- AUTH AREA (changes dynamically) -->
+          <div class="nav__auth" id="navAuth">
+            <!-- Logged-out buttons (default; JS will replace if logged in) -->
+            <a href="/login" class="nav__btn" id="navLoginBtn">LOGIN</a>
+            <a
+              href="/register"
+              class="nav__btn nav__btn--ghost"
+              id="navRegisterBtn"
+              >REGISTER</a
+            >
+          </div>
+        </nav>
+      </div>
+    </header>
+
+
+    <div class="wrapper">
+
+      <aside class="sidebar">
+        <h2>Admin</h2>
+        <nav>
+          <ul>
+            <li class="active">
+              <a href="#department-management">Department Management</a>
+            </li>
+            <li>
+              <a href="#course-management">Course and Section Management</a>
+            </li>
+            <li>
+              <a href="#professor-management">Professor Management</a>
+            </li>
+            <li>
+              <a href="#student-management">Student Management</a>
+            </li>
+            <li><a href="#reports">Reporting & Views</a></li>
+            <li><a href="#registration">Registration Requests</a></li>
+            <li><a href="#chats">Chats</a></li>
+            <li><a href="#unpaid-payments">Unpaid Payments</a></li>
+                        <li>
+              <a
+                onclick="window.location.href='/dashboards/admin/online-courses'"
+                >Online Courses</a
+              >
+            </li>
+            <li>
+              <a onclick="window.location.href='/dashboards/admin/online-exams'"
+                >Online Course Exams</a
+              >
+            </li>
+            <li>
+              <div class="logout-container" id="btn-Logggg">
+                <button id="logout-btn" class="btn-logout">Logout</button>
+              </div>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <section id="department-management">
+          <h3>Add Department</h3>
+          <form id="add-department-form">
+            <input type="text" id="dept-name" placeholder="Name" />
+            <input type="text" id="dept-office" placeholder="Office Location" />
+            <input type="text" id="dept-phone" placeholder="Phone" />
+            <input
+              type="text"
+              id="dept-head"
+              placeholder="Head Professor ID (optional)"
+            />
+            <button type="submit">Add Department</button>
+          </form>
+
+          <hr />
+          <h4>Search Departments</h4>
+          <input
+            type="text"
+            id="searchDeptInput"
+            placeholder="Search departments by name..."
+          />
+          <button onclick="searchDepartments()" id="searchDeptBtn">
+            Search
+          </button>
+
+          <h4>All Departments</h4>
+
+<div class="table-wrap">
+  <table id="departmentsTable" class="admin-table">
+    <thead>
+      <tr>
+        <th class="col-name">Name</th>
+        <th class="col-office">Office Location</th>
+        <th class="col-phone">Phone</th>
+        <th class="col-head">Head Professor ID</th>
+        <th class="col-actions">Actions</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+        </section>
+
+        <section id="course-management">
+          <h3>Course and Section Management</h3>
+
+          <h4>Add/Edit Course</h4>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="courseSelect"
+                >Select Course (or leave blank for new):</label
+              >
+              <select id="courseSelect" class="form-control">
+                <option value="">-- Create New Course --</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="courseTitle">Course Title*:</label>
+              <input
+                type="text"
+                id="courseTitle"
+                class="form-control"
+                placeholder="e.g. Introduction to Computer Science"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="courseDept">Department*:</label>
+              <select id="courseDept" class="form-control" required>
+                <option value="">Select Department</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="courseDesc">Description:</label>
+              <textarea
+                id="courseDesc"
+                class="form-control"
+                rows="3"
+                placeholder="Course description"
+              ></textarea>
+            </div>
+            <div class="form-group">
+              <label for="courseCredits">Credits*:</label>
+              <input
+                type="number"
+                id="courseCredits"
+                class="form-control"
+                min="1"
+                max="6"
+                value="3"
+                required
+              />
+            </div>
+          </div>
+          <button id="saveCourseBtn1" class="btn btn-primary">
+            Save Course
+          </button>
+
+          <h4>Add New Section</h4>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="sectionCourseSelect">Course:</label>
+              <select id="sectionCourseSelect" class="form-control" required>
+                <option value="">Select a course</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="sectionSemester">Semester:</label>
+              <select id="sectionSemester" class="form-control" required>
+                <option value="">Select semester</option>
+                <option value="Fall 2023">Fall 2023</option>
+                <option value="Spring 2024">Spring 2024</option>
+                <option value="Summer 2024">Summer 2024</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="sectionDay">Day of Week:</label>
+              <select id="sectionDay" class="form-control" required>
+                <option value="">Select day</option>
+                <option value="Monday">Monday</option>
+                <option value="Tuesday">Tuesday</option>
+                <option value="Wednesday">Wednesday</option>
+                <option value="Thursday">Thursday</option>
+                <option value="Friday">Friday</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="sectionRoom">Room:</label>
+              <input
+                type="text"
+                id="sectionRoom"
+                class="form-control"
+                placeholder="e.g. B-205"
+                required
+              />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="sectionStartTime">Start Time:</label>
+              <input
+                type="time"
+                id="sectionStartTime"
+                class="form-control"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="sectionEndTime">End Time:</label>
+              <input
+                type="time"
+                id="sectionEndTime"
+                class="form-control"
+                required
+              />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="sectionCapacity">Capacity:</label>
+              <input
+                type="number"
+                id="sectionCapacity"
+                class="form-control"
+                min="1"
+                required
+              />
+            </div>
+          </div>
+          <button id="addSectionBtn" class="btn btn-primary">
+            Add Section
+          </button>
+
+          <h4>Assign Professor to Section</h4>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="professorNumber">Professor Number:</label>
+              <input
+                type="text"
+                id="professorNumber"
+                class="form-control"
+                placeholder="Enter professor number"
+              />
+            </div>
+            <div class="form-group">
+              <label for="sectionSelect">Select Section:</label>
+              <select id="sectionSelect" class="form-control">
+                <option value="">Select a section</option>
+              </select>
+            </div>
+          </div>
+          <button id="assignProfBtn" class="btn btn-primary">
+            Assign Professor
+          </button>
+        </section>
+
+
+
+       <section id="professor-management">
+  <h3>Add Professor</h3>
+
+  <form id="add-professor-form" class="form-grid">
+    <input type="text" id="prof-first-name" placeholder="First Name" />
+    <input type="text" id="prof-last-name" placeholder="Last Name" />
+    <input type="email" id="prof-email" placeholder="Email" />
+    <input type="date" id="prof-dob" placeholder="Date of Birth" />
+    <input type="text" id="prof-phone" placeholder="Phone" />
+    <input type="text" id="prof-address" placeholder="Address" />
+    <input type="password" id="prof-password" placeholder="Password" />
+    <input type="date" id="prof-hire-date" placeholder="Hire Date" />
+    <input type="text" id="prof-title" placeholder="Title" />
+    <input type="text" id="prof-office" placeholder="Office" />
+    <input type="text" id="prof-office-hours" placeholder="Office Hours" />
+    <input type="text" id="prof-number" placeholder="Professor Number" />
+
+    <select id="prof-dept-id" required>
+      <option value="">Select Department</option>
+    </select>
+
+    <button type="submit" class="btn primary">Add Professor</button>
+  </form>
+
+  <hr />
+
+  <h4>Search Professors</h4>
+  <div class="search-row">
+    <input
+      type="text"
+      id="searchProfInput"
+      placeholder="Search professors by name or number..."
+    />
+    <button id="searchProfBtn" class="btn">Search</button>
+  </div>
+
+  <hr />
+
+  <h4>All Professors</h4>
+  <div class="table-wrap">
+    <table id="professorsTable" class="admin-table admin-table--prof">
+      <thead>
+        <tr>
+          <th class="w-120">First Name</th>
+          <th class="w-120">Last Name</th>
+          <th class="w-220">Email</th>
+          <th class="w-140">Date of Birth</th>
+          <th class="w-140">Phone</th>
+          <th class="w-240">Address</th>
+          <th class="w-140">Hire Date</th>
+          <th class="w-140">Title</th>
+          <th class="w-120">Office</th>
+          <th class="w-180">Office Hours</th>
+          <th class="w-160">Professor Number</th>
+          <th class="w-180">Department</th>
+          <th class="w-170">Actions</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+
+        <section id="student-management">
+  <h2>Student Management</h2>
+
+  <form id="student-form" class="form-grid">
+    <input type="text" id="first_name" placeholder="First Name" required />
+    <input type="text" id="last_name" placeholder="Last Name" required />
+    <input type="email" id="email" placeholder="Email" required />
+    <input type="date" id="date_of_birth" placeholder="Date of Birth" required />
+    <input type="text" id="phone" placeholder="Phone" />
+    <input type="text" id="address" placeholder="Address" />
+    <input type="text" id="student_number" placeholder="Student Number" required />
+    <input type="text" id="national_code" placeholder="National Code" required />
+    <input type="password" id="password" placeholder="Password" />
+    <input type="number" id="enrollment_year" placeholder="Enrollment Year" required />
+
+    <select id="department_id" required>
+      <option value="">Select Department</option>
+    </select>
+
+    <button type="submit" id="save-student-btn" class="btn primary">Add Student</button>
+  </form>
+
+  <hr />
+
+  <h4>Search Students</h4>
+  <div class="search-row">
+    <input
+      type="text"
+      id="search-students"
+      placeholder="Search students by name, number, or department..."
+    />
+    <button id="search-btn" class="btn">Search</button>
+  </div>
+
+  <h4>All Students</h4>
+  <div class="table-wrap">
+    <table id="studentTable" class="admin-table admin-table--students">
+      <thead>
+        <tr>
+          <th class="w-120">First Name</th>
+          <th class="w-120">Last Name</th>
+          <th class="w-220">Email</th>
+          <th class="w-140">Date of Birth</th>
+          <th class="w-140">Phone</th>
+          <th class="w-240">Address</th>
+          <th class="w-160">Student Number</th>
+          <th class="w-160">National Code</th>
+          <th class="w-140">Enrollment Year</th>
+          <th class="w-180">Department</th>
+          <th class="w-170">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="students-tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+
+        <section id="Reports">
+          <div class="report-section">
+            <h3>Department Course Offerings</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="departmentSelect">Select Department:</label>
+                <select id="departmentSelect" class="form-control">
+                  <option value="">All Departments</option>
+                </select>
+              </div>
+              <button id="fetchCoursesBtn" class="btn btn-primary">
+                Show Courses
+              </button>
+            </div>
+            <div id="courses-container"></div>
+            <div class="report-section">
+              <h3>Student Performance</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="studentNumber">Enter Student Number:</label>
+                  <input
+                    type="text"
+                    id="studentNumber"
+                    class="form-control"
+                    placeholder="e.g. S1001"
+                  />
+                  <button id="searchStudentBtn" class="btn btn-primary">
+                    Search
+                  </button>
+                </div>
+              </div>
+              <div id="student-performance-container"></div>
+              <h3>Professor Teaching Loads</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="professorNumber">Enter Professor Number:</label>
+                  <input
+                    type="text"
+                    id="numberOfProfessor"
+                    class="form-control"
+                    placeholder="e.g. P1001"
+                  />
+                  <button id="searchProfessorBtn" class="btn btn-primary">
+                    Search
+                  </button>
+                </div>
+              </div>
+              <div id="professor-loads-container"></div>
+              <h3>Low Enrollment Courses</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="enrollmentThreshold"
+                    >Enrollment Threshold (%):</label
+                  >
+                  <input
+                    type="number"
+                    id="enrollmentThreshold"
+                    class="form-control"
+                    min="0"
+                    max="100"
+                    value="50"
+                    placeholder="Default: 50"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="minStudents">Minimum Students:</label>
+                  <input
+                    type="number"
+                    id="minStudents"
+                    class="form-control"
+                    min="0"
+                    value="5"
+                    placeholder="Default: 5"
+                  />
+                </div>
+                <button id="fetchLowEnrollmentBtn" class="btn btn-primary">
+                  Show Courses
+                </button>
+              </div>
+              <div id="low-enrollment-container"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="registration">
+          <h3>Registration Requests</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Role</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="registrationRequests"></tbody>
+          </table>
+        </section>
+        <section id="chats">
+          <h3>Chats</h3>
+
+          <div style="display: flex; gap: 16px; align-items: stretch">
+            <div
+              style="
+                width: 320px;
+                border: 1px solid rgba(0, 0, 0, 0.12);
+                border-radius: 10px;
+                overflow: hidden;
+              "
+            >
+              <div
+                style="
+                  padding: 10px;
+                  background: #f4f4f4;
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                "
+              >
+                <b>Sessions</b>
+                <button id="refreshChatsBtn" style="cursor: pointer">
+                  Refresh
+                </button>
+              </div>
+              <div
+                id="chatSessionsList"
+                style="max-height: 520px; overflow: auto; padding: 8px"
+              ></div>
+            </div>
+
+            <div
+              style="
+                flex: 1;
+                border: 1px solid rgba(0, 0, 0, 0.12);
+                border-radius: 10px;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+              "
+            >
+              <div style="padding: 10px; background: #f4f4f4">
+                <b id="selectedVisitorLabel">Select a session</b>
+              </div>
+
+              <div
+                id="adminChatMessages"
+                style="
+                  flex: 1;
+                  overflow: auto;
+                  padding: 10px;
+                  background: #fafafa;
+                "
+              ></div>
+
+              <div
+                style="
+                  padding: 10px;
+                  border-top: 1px solid rgba(0, 0, 0, 0.12);
+                  display: flex;
+                  gap: 8px;
+                "
+              >
+                <input
+                  id="adminChatInput"
+                  type="text"
+                  style="
+                    flex: 1;
+                    padding: 10px;
+                    border-radius: 10px;
+                    border: 1px solid rgba(0, 0, 0, 0.2);
+                  "
+                  placeholder="Type reply..."
+                />
+                <button
+                  id="adminChatSendBtn"
+                  style="
+                    padding: 10px 12px;
+                    border-radius: 10px;
+                    cursor: pointer;
+                  "
+                >
+                  Send
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="unpaid-payments">
+          <h3>Unpaid Payments (by Semester)</h3>
+
+          <div
+            style="
+              display: flex;
+              gap: 12px;
+              align-items: center;
+              margin: 12px 0;
+            "
+          >
+            <label for="unpaidSemesterSelect"><b>Semester:</b></label>
+            <select id="unpaidSemesterSelect"></select>
+            <button id="loadUnpaidBtn">Load</button>
+          </div>
+
+          <table style="width: 100%; border-collapse: collapse">
+            <thead>
+              <tr>
+                <th>Student #</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Unpaid Sections</th>
+                <th>Total Due</th>
+                <th>Total Paid</th>
+                <th>Balance</th>
+              </tr>
+            </thead>
+            <tbody id="unpaidPaymentsBody"></tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+    <script src="../js/admin2.js"></script>
+    <script src="../js/report.js"></script>
+    <script src="../js/adminProf.js"></script>
+  </body>
+</html>

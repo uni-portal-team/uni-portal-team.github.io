@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Internet Payment Gateway</title>
+    <link rel="stylesheet" href="/css/gatewayPayment.css" />
+    <script defer src="/js/gatewayPayment.js"></script>
+  </head>
+
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo">PG</div>
+          <div>
+            <div class="title">Internet Payment Gateway System</div>
+            <div class="subtitle">Electronic Payment Service</div>
+          </div>
+        </div>
+
+        <div class="timer">
+          Time Remaining: <span id="timeLeft">--:--</span>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- Left info panel -->
+        <aside class="panel left">
+          <h3>Merchant Info</h3>
+          <div class="kv">
+            <span>Merchant Name:</span> <b id="merchantName">-</b>
+          </div>
+          <div class="kv"><span>Website:</span> <b id="merchantSite">-</b></div>
+          <div class="kv">
+            <span>Merchant Code:</span> <b id="merchantCode">-</b>
+          </div>
+          <hr />
+          <div class="kv">
+            <span>Course / Section:</span> <b id="courseInfo">-</b>
+          </div>
+          <div class="kv">
+            <span>Semester:</span> <b id="semesterInfo">-</b>
+          </div>
+          <div class="kv"><span>Amount:</span> <b id="amountInfo">-</b></div>
+        </aside>
+
+        <!-- Right payment panel -->
+        <main class="panel right">
+          <h3>Card Payment</h3>
+
+          <div class="form-grid">
+            <label>Card Number *</label>
+            <div class="card-number">
+              <input maxlength="4" inputmode="numeric" class="cardPart" />
+              <input maxlength="4" inputmode="numeric" class="cardPart" />
+              <input maxlength="4" inputmode="numeric" class="cardPart" />
+              <input maxlength="4" inputmode="numeric" class="cardPart" />
+            </div>
+
+            <label>Internet PIN (PIN2) *</label>
+            <input id="pin2" type="password" inputmode="numeric" />
+
+            <label>CVV2 *</label>
+            <input
+              id="cvv2"
+              type="password"
+              inputmode="numeric"
+              maxlength="4"
+            />
+
+            <label>Expiry Date *</label>
+            <div class="expiry">
+              <input
+                id="expMonth"
+                placeholder="MM"
+                maxlength="2"
+                inputmode="numeric"
+              />
+              <span>/</span>
+              <input
+                id="expYear"
+                placeholder="YY"
+                maxlength="2"
+                inputmode="numeric"
+              />
+            </div>
+
+            <label>Security Code *</label>
+            <div class="captchaRow">
+              <input
+                id="captcha"
+                placeholder="Enter code"
+                inputmode="numeric"
+                maxlength="5"
+              />
+              <div class="captchaBox">
+                <span id="captchaText">-----</span>
+                <button id="regenCaptcha" type="button" title="Regenerate">
+                  ↻
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="keypad">
+            <div class="keys" id="keys"></div>
+            <div class="key-actions">
+              <button type="button" id="clearBtn">Clear</button>
+              <button type="button" id="backBtn">Backspace</button>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button id="cancelBtn" class="btn cancel">Cancel</button>
+            <button id="payBtn" class="btn pay">Pay</button>
+          </div>
+
+          <p class="note">
+            Demo gateway: payment will be marked as successful ONLY when you
+            press "Pay".
+          </p>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

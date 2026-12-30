@@ -1,0 +1,1163 @@
+/* professor.css — Dashboard theme aligned with index.html + home.css
+   - Minimal icons (Font Awesome)
+   - Glass sidebar, cards, tables
+   - Smooth entrance animations
+   - Keeps your existing IDs/classes working
+*/
+
+:root {
+  --bg: #081a33;
+  --bg2: #0b1f3a;
+
+  --card: rgba(255, 255, 255, 0.06);
+  --card2: rgba(255, 255, 255, 0.1);
+  --stroke: rgba(255, 255, 255, 0.14);
+
+  --text: rgba(255, 255, 255, 0.92);
+  --muted: rgba(255, 255, 255, 0.72);
+  --muted2: rgba(255, 255, 255, 0.5);
+
+  --accent: #f5a623;
+  --accent2: #22d3ee;
+
+  --danger: #ff4d6d;
+  --ok: #22c55e;
+
+  --shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body.professor {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: linear-gradient(180deg, var(--bg2), var(--bg));
+  overflow-x: hidden;
+}
+
+/* Ambient glows like home.css */
+body.professor::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+      900px 520px at 18% 12%,
+      rgba(245, 166, 35, 0.18),
+      transparent 55%
+    ),
+    radial-gradient(
+      900px 520px at 86% 18%,
+      rgba(80, 160, 255, 0.18),
+      transparent 55%
+    ),
+    radial-gradient(
+      800px 520px at 60% 92%,
+      rgba(255, 77, 109, 0.12),
+      transparent 60%
+    );
+  z-index: -1;
+  animation: floatGlow 10s ease-in-out infinite;
+}
+
+@keyframes floatGlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ======================================
+   Sidebar
+====================================== */
+.sidebar {
+  width: 290px;
+  position: fixed;
+  inset: 0 auto 0 0;
+  padding: 14px;
+  border-right: 1px solid var(--stroke);
+  background: rgba(8, 26, 51, 0.78);
+  backdrop-filter: blur(12px);
+  z-index: 20;
+  overflow-y: auto;
+
+  /* entrance */
+  transform: translateX(-18px);
+  opacity: 0;
+  padding-top: 70px;
+}
+
+.sideTop {
+  padding: 6px 6px 10px;
+}
+
+.sideBrand {
+  display: inline-block;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 950;
+  letter-spacing: 0.6px;
+  font-size: 20px;
+  margin: 4px 0 10px;
+}
+
+.sideBrand__accent {
+  color: var(--accent);
+}
+
+.profile-summary {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 10px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(245, 166, 35, 0.35);
+  background: rgba(245, 166, 35, 0.12);
+  color: rgba(245, 166, 35, 0.95);
+}
+
+.profileText h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 950;
+}
+
+.profileText p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.sideNav {
+  margin-top: 12px;
+}
+
+.sideNav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.sideNav ul li a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  text-decoration: none;
+  color:var(--text);
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.navIco {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--stroke);
+}
+
+.sideNav ul li a:hover {
+  transform: translateX(2px);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.sideNav ul li.active a {
+  background: rgba(245, 166, 35, 0.16);
+  border-color: rgba(245, 166, 35, 0.3);
+}
+
+.logout-container {
+  margin: 14px 6px 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--stroke);
+}
+
+/* ======================================
+   Main content / topbar
+====================================== */
+.content {
+  flex: 1;
+  margin-left: 290px;
+  padding: 18px 18px 34px;
+  min-height: 100vh;
+  min-width: 0;
+  padding-top: 65px;
+}
+
+.topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 20px;
+  border: 1px solid var(--stroke);
+  background: var(--card);
+  box-shadow: var(--shadow);
+
+  transform: translateY(10px);
+  opacity: 0;
+}
+
+.pageTitle {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 950;
+}
+
+.pageSub {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.topbarRight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--stroke);
+  background: rgba(255, 255, 255, 0.06);
+  min-width: 260px;
+}
+
+.search i {
+  color: rgba(238, 243, 255, 0.75);
+}
+
+.search input {
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  width: 100%;
+}
+
+.search input::placeholder {
+  color: rgba(238, 243, 255, 0.55);
+}
+
+.userChip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--stroke);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.userChip__avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.userChip__name {
+  font-weight: 950;
+  font-size: 13px;
+}
+
+.userChip__role {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ======================================
+   Sections (your old system stays)
+====================================== */
+main section {
+  display: none;
+  margin-top: 14px;
+}
+
+main section.active {
+  display: block;
+  animation: panelIn 520ms cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ======================================
+   Dashboard styles
+====================================== */
+.dashGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) 1.2fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.statCard,
+.quickCard {
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background:var(--);
+  padding: 12px;
+  box-shadow: var(--shadow);
+  transition: transform 0.18s ease, border-color 0.18s ease,
+    background 0.18s ease;
+}
+
+.statCard:hover,
+.quickCard:hover {
+  transform: translateY(-2px);
+  border-color: rgba(245, 166, 35, 0.3);
+  background: rgba(245, 166, 35, 0.08);
+}
+
+.statCard {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.statIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--stroke);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.statLabel {
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--text);
+  letter-spacing: 0.2px;
+}
+
+.statValue {
+  margin-top: 6px;
+  font-size: 22px;
+  font-weight: 950;
+}
+
+.quickTitle {
+  font-weight: 950;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.quickActions {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pill {
+  border: 1px solid var(--stroke);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 9px 12px;
+  font-weight: 950;
+  font-size: 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    background 0.18s ease;
+}
+
+.pill:hover {
+  transform: translateY(-1px);
+  border-color: rgba(245, 166, 35, 0.35);
+  background: rgba(245, 166, 35, 0.1);
+}
+
+.dashLayout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 14px;
+  margin-top: 14px;
+  align-items: start;
+}
+
+.dashMain {
+  display: grid;
+  gap: 14px;
+}
+
+.dashSide {
+  display: grid;
+  gap: 14px;
+}
+
+.panel {
+  border-radius: 20px;
+  border: 1px solid var(--stroke);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.panelHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px;
+  border-bottom: 1px solid var(--stroke);
+}
+
+.panelHead h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 950;
+}
+
+.ghostLink {
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 900;
+  font-size: 12px;
+  letter-spacing: 0.3px;
+  padding: 6px 8px;
+  border-radius: 10px;
+}
+
+
+.ghostLink:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.panelBody {
+  padding: 14px;
+}
+
+.listGrid,
+.sideList {
+  display: grid;
+  gap: 10px;
+}
+
+.listEmpty {
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px dashed var(--stroke);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.listItem {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(8, 26, 51, 0.28);
+}
+
+.itemTitle {
+  font-weight: 950;
+  font-size: 13px;
+}
+
+.itemSub {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.itemRight {
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+  text-align: right;
+}
+
+/* ======================================
+   Buttons (reusable)
+====================================== */
+.btn {
+  border: 0;
+  cursor: pointer;
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-weight: 950;
+  letter-spacing: 0.2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.18s ease, filter 0.18s ease, background 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+}
+
+.btn--danger {
+  background: rgba(255, 77, 109, 0.92);
+  color: #081a33;
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: #081a33;
+}
+
+.btn--ghost {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--text);
+}
+
+/* ======================================
+   Forms (profile / selectors) - theme it
+====================================== */
+h2 {
+  margin: 14px 0 10px;
+  font-size: 18px;
+  font-weight: 950;
+}
+
+h3 {
+  margin: 10px 0;
+  font-size: 15px;
+  font-weight: 950;
+  color: var(--text);
+}
+
+.profile-container,
+.gradebook-container,
+.table-responsive,
+.section-details-container,
+.assignments-container,
+.schedule-container,
+.grade-selectors,
+.assignment-selectors,
+.log-controls {
+  border-radius: 20px;
+  border: 1px solid var(--stroke);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  padding: 14px;
+  margin-top: 12px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--muted);
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--stroke);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: rgba(245, 166, 35, 0.55);
+  box-shadow: 0 0 0 4px rgba(245, 166, 35, 0.16);
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+#cancel-changes,
+.btn-secondary {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: transparent;
+  color: var(--text);
+  border-radius: 12px;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-weight: 950;
+}
+
+#save-profile,
+.btn-primary,
+#add-assignment-btn {
+  border: 0;
+  background: var(--accent);
+  color: #081a33;
+  border-radius: 12px;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-weight: 950;
+}
+
+/* ======================================
+   Tables
+====================================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(8, 26, 51, 0.18);
+  margin-top: 10px;
+}
+
+thead th {
+  background: var(--bg2);
+  color: var(--text);
+  font-weight: 950;
+  letter-spacing: 0.2px;
+  padding: 12px 14px;
+  text-align: left;
+  font-size: 13px;
+}
+
+tbody td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--stroke);
+  font-size: 13px;
+  color:var(--text);
+}
+
+tbody tr:hover td {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* ======================================
+   Schedule grid (your existing HTML)
+====================================== */
+.schedule-grid {
+  display: grid;
+  grid-template-columns: 90px repeat(5, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.grid-header {
+  padding: 10px 10px;
+  border-radius: 14px;
+  border: 1px solid var(--stroke);
+  background: rgba(255, 255, 255, 0.06);
+  font-weight: 900;
+  font-size: 12px;
+  color: var(--text);
+}
+
+/* ======================================
+   Modals
+====================================== */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 50;
+}
+
+.modal-content {
+  width: min(720px, 92vw);
+  margin: 60px auto;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--bg);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+
+.wide-modal {
+  width: min(980px, 94vw);
+}
+
+.close-modal,
+.close-submissions-modal {
+  float: right;
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--text);
+}
+
+/* ======================================
+   Entrance animations
+====================================== */
+body.is-loaded .sidebar {
+  animation: slideInLeft 650ms cubic-bezier(0.2, 0.9, 0.2, 1) forwards;
+}
+
+body.is-loaded .topbar {
+  animation: fadeUp 650ms 90ms cubic-bezier(0.2, 0.9, 0.2, 1) forwards;
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-18px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.professor::before,
+  .sidebar,
+  .topbar,
+  main section.active {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* ======================================
+   Responsive
+====================================== */
+@media (max-width: 1200px) {
+  .dashGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dashLayout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    position: static;
+    width: 100%;
+    opacity: 1;
+    transform: none;
+  }
+  .content {
+    margin-left: 0;
+  }
+  .topbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .topbarRight {
+    flex-wrap: wrap;
+  }
+  .search {
+    min-width: 0;
+    width: 100%;
+  }
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .schedule-grid {
+    grid-template-columns: 90px repeat(5, minmax(140px, 1fr));
+    overflow-x: auto;
+  }
+}
+.grid-header {
+  min-height: 56px;
+}
+
+.schedChip {
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.schedTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 950;
+  font-size: 12px;
+}
+
+.schedCourse {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 140px;
+}
+
+.schedSec {
+  color: rgba(238, 243, 255, 0.7);
+  font-weight: 900;
+}
+
+.schedMeta {
+  margin-top: 5px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: rgba(238, 243, 255, 0.7);
+  font-size: 11px;
+}
+
+/* ===========================
+   Widgets row (Calendar + Donut)
+   =========================== */
+.dashWidgets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.card {
+  border-radius: 20px;
+  border: 1px solid var(--stroke);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px;
+  border-bottom: 1px solid var(--stroke);
+}
+
+.cardHead h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 950;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 900;
+  border: 1px solid var(--stroke);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+}
+
+/* ===========================
+   Donut
+   =========================== */
+.donutWrap {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 30px;
+  padding: 14px;
+  align-items: center;
+}
+
+.donut {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--accent) calc(var(--pct) * 1%),
+    rgba(255, 255, 255, 0.1) 0
+  );
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  position: relative;
+  transition: background 0.35s ease;
+}
+
+.donut::after {
+  content: "";
+  position: absolute;
+  inset: 20px;
+  border-radius: 50%;
+  background:var(--card2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(6px);
+}
+
+.donutInner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 8px;
+}
+
+.donutValue {
+  font-size: 20px;
+  font-weight: 950;
+}
+
+.donutLabel {
+  margin-top: 6px;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.legend {
+  display: grid;
+  gap: 10px;
+}
+
+.legItem {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  /* border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04); */
+}
+
+.legLeft {
+  min-width: 0;
+}
+
+.legTitle {
+  font-weight: 950;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 320px;
+}
+
+.legSub {
+  margin-top: 4px;
+  color: var(--text);
+  font-size: 11px;
+}
+
+/* ===========================
+   Calendar
+   =========================== */
+.cal {
+  padding: 14px;
+}
+
+.calTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.calTitle {
+  font-weight: 950;
+  letter-spacing: 0.2px;
+  color: var(--text);
+}
+
+.calBtn {
+  border: 1px solid var(--stroke);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 8px 10px;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    background 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.calBtn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(245, 166, 35, 0.3);
+  background: rgba(245, 166, 35, 0.1);
+}
+
+.calDow {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.calGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.calDay {
+  min-height: 44px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  color: var(--text);
+  position: relative;
+  user-select: none;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    background 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.calDay:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.calDay.out {
+  opacity: 0.35;
+}
+
+.calDay.today {
+  border-color: rgba(245, 166, 35, 0.45);
+  background: rgba(245, 166, 35, 0.12);
+}
+
+.calDay.hasClass::after {
+  content: "";
+  position: absolute;
+  bottom: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(34, 211, 238, 0.95);
+  box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.18);
+}
+
+.calHint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  color: rgba(238, 243, 255, 0.7);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.hintDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(34, 211, 238, 0.95);
+  box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.18);
+}
+
+@media (max-width: 1100px) {
+  .dashWidgets {
+    grid-template-columns: 1fr;
+  }
+  .donutWrap {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+  .legend {
+    width: 100%;
+  }
+}

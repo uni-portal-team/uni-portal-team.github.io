@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>University Portal</title>
+
+    <!-- NEW Home styles -->
+    <link rel="stylesheet" href="/css/home.css" />
+    <link rel="stylesheet" href="/css/header.css" />
+    <link rel="stylesheet" href="/css/theme.css" />
+    <!-- OPTIONAL: if you already have the chat widget -->
+    <link rel="stylesheet" href="/css/chatWidget.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <header class="nav" id="siteHeader">
+      <div class="nav__inner">
+        <a class="brand" href="/">
+          <span class="brand__accent">UNI</span> PORTAL
+        </a>
+
+        <button
+          class="nav__burger"
+          id="burger"
+          aria-label="Open menu"
+          aria-expanded="false"
+        >
+          <!-- burger icon -->
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M4 6h16M4 12h16M4 18h16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+
+        <nav class="nav__links" id="navLinks">
+          <a href="/#home" data-nav="home">HOME</a>
+          <a href="/#features" data-nav="about">ABOUT</a>
+          <a href="/#courses" data-nav="courses">HELP</a>
+          <a href="/#contact" data-nav="contact">CONTACT</a>
+
+          <a href="/shop" data-nav="shop">SHOP</a>
+
+          <a class="nav__iconBtn" href="/cart" title="Cart" aria-label="Cart">
+            <!-- cart icon -->
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M6 6h15l-2 9H8L6 6Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M6 6 5 3H2"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2ZM18 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"
+                fill="currentColor"
+              />
+            </svg>
+          </a>
+          <button
+            class="themeToggle"
+            id="themeToggle"
+            type="button"
+            aria-label="Toggle theme"
+            title="Toggle theme"
+          >
+            <i class="fas fa-moon" id="themeIcon" aria-hidden="true"></i>
+          </button>
+
+          <!-- AUTH AREA (changes dynamically) -->
+          <div class="nav__auth" id="navAuth">
+            <!-- Logged-out buttons (default; JS will replace if logged in) -->
+            <a href="/login" class="nav__btn" id="navLoginBtn">LOGIN</a>
+            <a
+              href="/register"
+              class="nav__btn nav__btn--ghost"
+              id="navRegisterBtn"
+              >REGISTER</a
+            >
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <video
+        class="hero__video"
+        autoplay
+        muted
+        loop
+        playsinline
+        poster="/img/hero-poster.jpg"
+      >
+        <!-- Put your video file here -->
+        <source src="/videos/hero.mp4" type="video/mp4" />
+      </video>
+      <div class="hero__overlay"></div>
+
+      <div class="hero__content">
+        <p class="hero__kicker">UNIVERSITY COURSE MANAGEMENT SYSTEM</p>
+        <h1 class="hero__title">
+          Track <span class="accent">Courses</span>, Pay Section Fees, and Chat
+          with Admin
+        </h1>
+
+        <p class="hero__text">
+          This portal helps students enroll in course sections, manage payments
+          per semester, view their history, and contact admins quickly using the
+          built-in chat widget.
+        </p>
+
+        <div class="hero__actions">
+          <a href="/login" class="btn btn--primary">LOGIN</a>
+          <a href="/register" class="btn btn--primary">CREATE ACCOUNT</a>
+          <a href="#" id="dashboardBtn" class="btn btn--ghost"
+            >GO TO DASHBOARD</a
+          >
+        </div>
+
+        <div class="heroBoxes">
+          <div class="heroBox">
+            <div class="heroBox__title">All Courses</div>
+            <div class="heroBox__text">
+              Browse course sections, prerequisites, and semester availability.
+            </div>
+            <a class="heroBox__link js-student-dashboard" href="/login">Explore →</a>
+          </div>
+
+          <div class="heroBox">
+            <div class="heroBox__title">Virtual Class</div>
+            <div class="heroBox__text">
+              Manage your enrollments, track payment balances per section, and
+              see your semester history.
+            </div>
+            <a class="heroBox__link js-student-dashboard" href="/login">Go to Dashboard →</a>
+          </div>
+
+          <div class="heroBox">
+            <div class="heroBox__title">Support & Admin Chat</div>
+            <div class="heroBox__text">
+              Use the chat icon anytime to contact admin and keep your chat
+              history.
+            </div>
+            <a class="heroBox__link" href="#contact">Contact →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE -->
+    <section id="features" class="section">
+      <div class="section__inner">
+        <h2 class="section__title">Why choose this Portal?</h2>
+        <p class="section__subtitle">
+          Everything students and admins need to manage courses, sections, and
+          payments.
+        </p>
+
+        <div class="features">
+          <div class="featureCard">
+            <h3>Course & Section Management</h3>
+            <p>
+              Students can take sections, see semester details, and keep a clean
+              history.
+            </p>
+          </div>
+
+          <div class="featureCard">
+            <h3>Payments Per Section</h3>
+            <p>
+              Each enrollment generates a payment record. Students can pay and
+              see balances.
+            </p>
+          </div>
+
+          <div class="featureCard">
+            <h3>Support Chat</h3>
+            <p>
+              A fixed chat icon is available on all pages so users can contact
+              admins anytime.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="countdownSection" class="countSection">
+      <div class="countSection__inner">
+        <p class="countSection__kicker">NEXT SEMESTER STARTS IN</p>
+        <h2 class="countSection__title" id="deadlineLabelBig">Next Semester</h2>
+
+        <div class="countdown countdown--big">
+          <div class="countBox countBox--big">
+            <div class="countNum countNum--big" id="cdDays">0</div>
+            <div class="countLbl">DAYS</div>
+          </div>
+          <div class="countBox countBox--big">
+            <div class="countNum countNum--big" id="cdHours">0</div>
+            <div class="countLbl">HOURS</div>
+          </div>
+          <div class="countBox countBox--big">
+            <div class="countNum countNum--big" id="cdMinutes">0</div>
+            <div class="countLbl">MINUTES</div>
+          </div>
+          <div class="countBox countBox--big">
+            <div class="countNum countNum--big" id="cdSeconds">0</div>
+            <div class="countLbl">SECONDS</div>
+          </div>
+        </div>
+
+        <p class="countSection__note">
+          Tip: If you have unpaid section fees, please complete payment before
+          the semester starts.
+        </p>
+
+        <div class="countSection__actions">
+          <a href="/login" class="btn btn--primary js-student-dashboard">PAYMENTS</a>
+          <a href="/login" class="btn btn--primary js-student-dashboard">DASHBOARD</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- COURSES CARDS like the screenshot -->
+    <section id="courses" class="section section--dark">
+      <div class="section__inner">
+        <h2 class="section__title">Choose Your Path</h2>
+        <p class="section__subtitle">
+          Examples of what students can do inside the portal.
+        </p>
+
+        <div class="cards">
+          <div class="card">
+            <div class="card__top">
+              <div class="card__badge">STUDENT</div>
+              <h3>Enroll in Sections</h3>
+              <p>Pick sections each semester and review your enrollments.</p>
+            </div>
+            <div class="card__bottom">
+              <a href="/login" class="card__link js-student-dashboard">Get Started →</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card__top">
+              <div class="card__badge">PAYMENTS</div>
+              <h3>Pay Your Fees</h3>
+              <p>
+                See dues, paid amounts and balance per section. Pay from the
+                Payments page.
+              </p>
+            </div>
+            <div class="card__bottom">
+              <a href="/login" class="card__link js-student-dashboard">Open Payments →</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card__top">
+              <div class="card__badge">ADMIN</div>
+              <h3>Unpaid Students Report</h3>
+              <p>
+                Admins can filter by semester and see students with unpaid
+                balances.
+              </p>
+            </div>
+            <div class="card__bottom">
+              <a href="/login" class="card__link js-admin-panel">Admin Panel →</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card__top">
+              <div class="card__badge">SUPPORT</div>
+              <h3>Chat with Admin</h3>
+              <p>Ask questions and keep the chat history when you come back.</p>
+            </div>
+            <div class="card__bottom">
+              <a href="#contact" class="card__link">Contact →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT + MAP like screenshot -->
+    <section id="contact" class="section">
+      <div class="section__inner">
+        <h2 class="section__title">Contact & Location</h2>
+        <p class="section__subtitle">
+          For help, use the chat icon (bottom-right) or send us a message here.
+        </p>
+
+        <div class="contactGrid">
+          <form class="contactForm" onsubmit="return false;">
+            <div class="row">
+              <input id="cName" type="text" placeholder="Your Name" />
+              <input id="cEmail" type="email" placeholder="Your Email" />
+            </div>
+            <textarea
+              id="cMsg"
+              rows="8"
+              placeholder="Your message..."
+            ></textarea>
+            <button class="btn btn--primary" id="fakeSendBtn">
+              SEND MESSAGE NOW
+            </button>
+            <p class="tinyNote">
+              (Demo form — for real support, use the chat widget.)
+            </p>
+          </form>
+
+          <div class="mapBox">
+            <!-- OpenStreetMap embed (no API key needed) -->
+            <iframe
+              title="Shiraz, Iran"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=52.50%2C29.55%2C52.65%2C29.65&layer=mapnik&marker=29.5918%2C52.5837"
+              style="border: 0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+            <div class="mapHint">Shiraz, Iran — use Ctrl + scroll to zoom</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer__inner">
+        <span
+          >© University Portal — Course Sections • Payments • Admin
+          Support</span
+        >
+      </div>
+    </footer>
+
+    <!-- NEW Home scripts -->
+    <script src="/js/home.js"></script>
+    <script src="/js/header.js" defer></script>
+    <!-- OPTIONAL: if you already have the chat widget -->
+    <script src="/js/chatWidget.js"></script>
+  </body>
+</html>

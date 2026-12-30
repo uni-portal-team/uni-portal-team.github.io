@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  <script src="./js/mockApi.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student • Online Courses</title>
+    <script>
+      (function () {
+        function getPreferredTheme() {
+          try {
+            var saved = localStorage.getItem("theme");
+            if (saved === "light" || saved === "dark") return saved;
+          } catch (_) {}
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+          return prefersDark ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", getPreferredTheme());
+      })();
+    </script>
+
+    <!-- ✅ Added: Home theme (so this page matches index.html) -->
+    <link rel="stylesheet" href="./css/home.css" />
+    <link rel="stylesheet" href="./css/header.css" />
+    <link rel="stylesheet" href="./css/theme.css" />
+
+    <!-- ✅ Kept: your original dashboard styles (DO NOT REMOVE) -->
+    <link rel="stylesheet" href="./css/student.css" />
+    <link rel="stylesheet" href="./css/student_online_courses.css" />
+
+    <!-- ✅ Kept: your original JS (DO NOT REMOVE) -->
+    <script defer src="./js/student_online_courses.js"></script>
+  </head>
+
+  <body>
+    <div class="dashboard">
+      <aside class="sidebar">
+        <div class="logo">Student</div>
+        <ul>
+          <li><a href="./student.html">Dashboard</a></li>
+          <li class="active">
+            <a href="./student_online_courses.html">Online Courses</a>
+          </li>
+          <li><a href="./student_exams.html">Exams</a></li>
+          <li><a href="./studentPayments.html">Payments</a></li>
+          <li><a href="/">Home</a></li>
+        </ul>
+      </aside>
+
+      <main class="content">
+        <div class="topbar">
+          <h1>My Online Courses</h1>
+        </div>
+
+        <div id="msg" class="msg"></div>
+        <section id="grid" class="grid"></section>
+      </main>
+    </div>
+  </body>
+</html>

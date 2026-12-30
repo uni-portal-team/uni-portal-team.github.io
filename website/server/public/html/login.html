@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+
+    <!-- Login page styles -->
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link rel="stylesheet" href="../vendor/fontawesome/css/all.min.css" />
+    <!-- Font Awesome (for eye icon) -->
+    <!-- <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+    /> -->
+
+    <link rel="stylesheet" href="/css/home.css" />
+    <link rel="stylesheet" href="/css/header.css" />
+    <link rel="stylesheet" href="/css/theme.css" />
+    <!-- Keep your existing JS files exactly -->
+    <script src="/js/header.js" defer></script>
+    <!-- Chat widget (keep) -->
+    <link rel="stylesheet" href="/css/chatWidget.css" />
+  </head>
+
+  <body class="auth">
+    <!-- Navbar -->
+    <header class="nav" id="siteHeader">
+      <div class="nav__inner">
+        <a class="brand" href="/">
+          <span class="brand__accent">UNI</span> PORTAL
+        </a>
+
+        <button
+          class="nav__burger"
+          id="burger"
+          aria-label="Open menu"
+          aria-expanded="false"
+        >
+          <!-- burger icon -->
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M4 6h16M4 12h16M4 18h16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+
+        <nav class="nav__links" id="navLinks">
+          <a href="/#home" data-nav="home">HOME</a>
+          <a href="/#features" data-nav="about">ABOUT</a>
+          <a href="/#courses" data-nav="courses">HELP</a>
+          <a href="/#contact" data-nav="contact">CONTACT</a>
+
+          <a href="/shop" data-nav="shop">SHOP</a>
+
+          <a class="nav__iconBtn" href="/cart" title="Cart" aria-label="Cart">
+            <!-- cart icon -->
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M6 6h15l-2 9H8L6 6Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M6 6 5 3H2"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2ZM18 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"
+                fill="currentColor"
+              />
+            </svg>
+          </a>
+          <button
+            class="themeToggle"
+            id="themeToggle"
+            type="button"
+            aria-label="Toggle theme"
+            title="Toggle theme"
+          >
+            <i class="fas fa-moon" id="themeIcon" aria-hidden="true"></i>
+          </button>
+          <!-- AUTH AREA (changes dynamically) -->
+          <div class="nav__auth" id="navAuth">
+            <!-- Logged-out buttons (default; JS will replace if logged in) -->
+            <a href="/login" class="nav__btn" id="navLoginBtn">LOGIN</a>
+            <a
+              href="/register"
+              class="nav__btn nav__btn--ghost"
+              id="navRegisterBtn"
+              >REGISTER</a
+            >
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="authPage">
+      <div class="authShell">
+        <!-- ✅ Left visual panel -->
+        <aside class="authVisual" aria-label="Student Management System visual">
+          <div class="authVisual__overlay"></div>
+
+          <div class="authVisual__content">
+            <p class="visualKicker">STUDENT MANAGEMENT SYSTEM</p>
+            <h2 class="visualTitle">
+              Manage students, courses, and grades — fast.
+            </h2>
+            <p class="visualSub">
+              A clean portal for admins, professors, and students to handle
+              everything in one place.
+            </p>
+
+            <div class="visualBadges">
+              <div class="badge">
+                <span class="badge__dot"></span>
+                <span>Secure login</span>
+              </div>
+              <div class="badge">
+                <span class="badge__dot"></span>
+                <span>Role-based dashboards</span>
+              </div>
+              <div class="badge">
+                <span class="badge__dot"></span>
+                <span>Grades & assignments</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- ✅ Right login panel -->
+        <section class="authRight" aria-label="Login panel">
+          <section class="dashboard-container authCard" aria-label="Login form">
+            <div class="authHead">
+              <p class="authKicker">WELCOME BACK</p>
+              <h1>Login</h1>
+              <p class="authSub">
+                Sign in to access your dashboard and manage your courses,
+                sections, grades, and more.
+              </p>
+            </div>
+
+            <form id="loginForm" class="authForm" autocomplete="on">
+              <label class="field">
+                <span class="field__label">Username</span>
+                <input
+                  type="text"
+                  name="username"
+                  id="username"
+                  placeholder="Enter your username"
+                  autocomplete="username"
+                  required
+                />
+              </label>
+
+              <label class="field">
+                <span class="field__label">Password</span>
+
+                <div class="inputWrap">
+                  <input
+                    type="password"
+                    name="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                  />
+
+                  <button
+                    type="button"
+                    id="togglePassword"
+                    class="pwToggle"
+                    aria-label="Show password"
+                    title="Show password"
+                  >
+                    <i id="eyeIcon" class="fas fa-eye" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </label>
+
+              <button class="btn btn--primary" type="submit">LOGIN</button>
+
+              <p id="error" class="error" role="alert" aria-live="polite"></p>
+
+              <div class="authFooter">
+                <span>Don’t have an account?</span>
+                <a class="link" href="/register">Register here</a>
+              </div>
+            </form>
+          </section>
+        </section>
+      </div>
+    </main>
+
+    <!-- login logic -->
+    <script src="/js/loginPage.js"></script>
+
+    <!-- keep chat widget -->
+    <script src="/js/chatWidget.js"></script>
+  </body>
+</html>

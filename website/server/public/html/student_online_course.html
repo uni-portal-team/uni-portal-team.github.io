@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Online Course</title>
+    <script>
+      (function () {
+        function getPreferredTheme() {
+          try {
+            var saved = localStorage.getItem("theme");
+            if (saved === "light" || saved === "dark") return saved;
+          } catch (_) {}
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+          return prefersDark ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", getPreferredTheme());
+      })();
+    </script>
+    <link rel="stylesheet" href="/css/theme.css" />
+    <link rel="stylesheet" href="/css/student.css" />
+    <link rel="stylesheet" href="/css/student_online_course.css" />
+    <script defer src="/js/student_online_course.js"></script>
+  </head>
+  <body>
+    <div class="dashboard">
+      <aside class="sidebar">
+        <div class="logo">Student</div>
+        <ul>
+          <li><a href="/dashboards/student">Dashboard</a></li>
+          <li class="active"><a href="/dashboards/student/online-courses">Online Courses</a></li>
+          <li><a href="/dashboards/student/exams">Exams</a></li>
+          <li><a href="/dashboards/student/payments">Payments</a></li>
+          <li><a href="/">Home</a></li>
+        </ul>
+      </aside>
+
+      <main class="content">
+        <div class="topbar">
+          <div>
+            <a class="back" href="/dashboards/student/online-courses">← Back to My Online Courses</a>
+            <h1 id="courseTitle">Online Course</h1>
+            <div id="courseMeta" class="muted"></div>
+          </div>
+          <div class="top-actions">
+            <a class="btn" href="/shop">Shop</a>
+            <a class="btn" href="/cart">Cart</a>
+          </div>
+        </div>
+
+        <div id="msg" class="msg"></div>
+
+        <section class="layout">
+          <div class="player card">
+            <div id="playerArea" class="playerArea"></div>
+            <div class="playerFooter">
+              <div id="nowPlaying" class="muted"></div>
+              <div class="navBtns">
+                <button id="prevBtn" class="btn" type="button">Prev</button>
+                <button id="nextBtn" class="btn primary" type="button">Next</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="side card">
+            <h2>Videos</h2>
+            <div id="videosList" class="videosList"></div>
+
+            <hr />
+
+            <h2>Final Exam</h2>
+            <div id="examBox" class="examBox muted">Loading exam status…</div>
+          </aside>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

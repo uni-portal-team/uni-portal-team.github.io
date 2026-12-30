@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  <script src="./js/mockApi.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Exams</title>
+    <link rel="stylesheet" href="./css/student_exams.css" />
+    <script defer src="./js/student_exams.js"></script>
+  </head>
+
+  <body>
+    <header class="topbar">
+      <div class="left">
+        <a class="btn" href="./student.html">← Back</a>
+        <h1>Exams</h1>
+      </div>
+      <div class="right">
+        <span id="student-name" class="muted"></span>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- LIST VIEW -->
+      <section id="view-list" class="view">
+        <section class="card filters" aria-label="Exam filters">
+          <div class="field">
+            <label for="filter-semester">Semester</label>
+            <select id="filter-semester">
+              <option value="">All semesters</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="filter-section">Course section</label>
+            <select id="filter-section">
+              <option value="">All sections</option>
+            </select>
+          </div>
+
+          <button class="btn" id="clear-filters" type="button">Clear</button>
+        </section>
+
+        <div class="grid3">
+          <section class="card">
+            <h2 class="fixH2">Available</h2>
+            <div id="list-available" class="list muted">Loading…</div>
+          </section>
+
+          <section class="card">
+            <h2 class="fixH2">Upcoming</h2>
+            <div id="list-upcoming" class="list muted">Loading…</div>
+          </section>
+
+          <section class="card">
+            <h2 class="fixH2">Past</h2>
+            <div id="list-past" class="list muted">Loading…</div>
+          </section>
+        </div>
+      </section>
+<!-- RESULT MODAL -->
+<div id="result-modal" class="modal hidden">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="result-title">Exam Result</h2>
+      <button class="btn" id="close-result">✕</button>
+    </div>
+
+    <div id="result-meta" class="muted"></div>
+
+    <div class="card" style="margin-top:12px">
+      <h3 style="margin:0 0 8px 0">Score</h3>
+      <div id="result-score" class="score-big">—</div>
+      <div id="result-status" class="muted"></div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <h3 style="margin:0 0 8px 0">Question Results</h3>
+      <div id="result-list" class="list"></div>
+    </div>
+  </div>
+</div>
+
+      <!-- EXAM VIEW -->
+      <section id="view-exam" class="view hidden">
+        <div class="exam-header">
+          <!-- <div>
+            <button class="btn" id="back-to-list">← Exams List</button>
+            <h2 id="exam-title"></h2>
+            <div class="muted" id="exam-meta"></div>
+          </div> -->
+
+
+          <!-- Animated countdown -->
+          <!-- <div class="timer-wrap">
+            <div class="timer-ring" id="timer-ring">
+              <div class="timer-text">
+                <div class="timer-label">Time left</div>
+                <div class="timer-value" id="timer-value">--:--</div>
+              </div>
+            </div>
+          </div>
+        </div> -->
+
+        <div id="exam-msg" class="muted"></div>
+
+        <form id="exam-form" class="stack"></form>
+<!-- 
+        <div class="actions">
+          <button class="btn primary" id="submit-exam" type="button">
+            Submit Exam
+          </button>
+        </div> -->
+<!-- 
+        <section id="results" class="card hidden">
+          <h2>Results</h2>
+          <div id="results-summary" class="muted"></div>
+          <div id="results-list" class="list"></div>
+        </section>
+      </section> -->
+    </main>
+  </body>
+</html>

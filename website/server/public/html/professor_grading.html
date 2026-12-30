@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grade Exams</title>
+    <link rel="stylesheet" href="/css/professor_grading.css" />
+    <script defer src="/js/professor_grading.js"></script>
+  </head>
+
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <a class="btn btn-ghost" href="/dashboards/professor">← Back</a>
+          <div class="title">
+            <h1>Exam Grading</h1>
+            <p class="muted">
+              Review submissions and assign grades per question.
+            </p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="user-pill">
+            <span class="dot"></span>
+            <span class="muted" id="prof-name"></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <div class="card-head">
+          <h2>Select Section + Exam</h2>
+          <div class="card-actions">
+            <button class="btn btn-primary" id="load-attempts" type="button">
+              Load Submissions
+            </button>
+          </div>
+        </div>
+
+        <div class="form-grid form-grid-3">
+          <label class="field">
+            <span class="label">Section</span>
+            <select id="section-select"></select>
+            <div class="muted small" id="section-meta"></div>
+          </label>
+
+          <label class="field">
+            <span class="label">Exam</span>
+            <select id="exam-select"></select>
+            <div class="muted small" id="exam-meta"></div>
+          </label>
+
+          <div class="field field-info">
+            <span class="label">Tip</span>
+            <div class="meta-box muted">
+              Select section + exam, then load submissions to grade.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid">
+        <section class="card">
+          <div class="card-head">
+            <h2>Student Submissions</h2>
+            <span class="muted small">Click one to open</span>
+          </div>
+          <div id="attempts-list" class="list muted">Select an exam…</div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>Attempt Details</h2>
+              <div id="attempt-title" class="muted small"></div>
+            </div>
+
+            <div class="card-actions">
+              <button
+                class="btn btn-primary"
+                id="save-grades"
+                disabled
+                type="button"
+              >
+                Save Grades
+              </button>
+            </div>
+          </div>
+
+          <div id="attempt-msg" class="muted small"></div>
+
+          <div id="answers-list" class="stack" style="margin-top: 12px">
+            <div class="muted">Open a submission to grade.</div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

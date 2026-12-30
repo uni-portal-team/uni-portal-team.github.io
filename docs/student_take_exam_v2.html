@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="./js/mockApi.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Take Exam</title>
+
+  <!-- Reuse the existing exam styles -->
+  <link rel="stylesheet" href="./css/student_take_exam.css" />
+  <script defer src="./js/student_take_exam_v2.js"></script>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="left">
+      <a class="btn" id="backBtn" href="./student_online_courses.html">← Back</a>
+      <h1 id="page-title">Take Exam</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2 id="exam-title">Loading…</h2>
+      <div id="exam-meta" class="muted"></div>
+      <div id="exam-msg" class="muted" style="margin-top:8px"></div>
+    </section>
+
+    <form id="exam-form" class="stack"></form>
+
+    <div class="actions">
+      <button type="button" class="btn primary" id="submit-exam">Submit Exam</button>
+    </div>
+
+    <section id="results" class="card hidden">
+      <h2>Results</h2>
+      <div id="results-summary" class="muted"></div>
+    </section>
+  </main>
+</body>
+</html>

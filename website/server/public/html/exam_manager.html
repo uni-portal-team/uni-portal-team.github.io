@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exam Manager</title>
+    <link rel="stylesheet" href="/css/exam_manager.css" />
+    <script defer src="/js/exam_manager.js"></script>
+  </head>
+
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <a class="btn btn-ghost" href="/dashboards/professor">← Back</a>
+          <div class="title">
+            <h1>Exam Creation & Management</h1>
+            <p class="muted">
+              Create exams, add questions, publish and manage status.
+            </p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="user-pill">
+            <span class="dot"></span>
+            <span id="prof-name" class="muted"></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Select Section -->
+      <section class="card">
+        <div class="card-head">
+          <h2>Select Section</h2>
+          <div class="card-actions">
+            <button class="btn btn-primary" id="refresh-exams" type="button">
+              Load Exams
+            </button>
+          </div>
+        </div>
+
+        <div class="form-grid form-grid-2">
+          <label class="field">
+            <span class="label">Course Section</span>
+            <select id="section-select"></select>
+          </label>
+
+          <div class="field field-info">
+            <span class="label">Section Info</span>
+            <div class="meta-box muted" id="section-meta">—</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Create + List -->
+      <section class="split">
+        <!-- Create Exam -->
+        <section class="card">
+          <div class="card-head">
+            <h2>Create Exam</h2>
+            <span class="muted small">Fill details then create.</span>
+          </div>
+
+          <form id="create-exam-form" class="stack">
+            <label class="field">
+              <span class="label">Title</span>
+              <input
+                id="exam-title"
+                required
+                placeholder="e.g., Midterm Exam"
+              />
+            </label>
+
+            <label class="field">
+              <span class="label">Description (optional)</span>
+              <textarea
+                id="exam-desc"
+                rows="2"
+                placeholder="Short instructions or scope..."
+              ></textarea>
+            </label>
+
+            <div class="form-grid form-grid-2">
+              <label class="field">
+                <span class="label">Duration (minutes)</span>
+                <input
+                  id="exam-duration"
+                  type="number"
+                  min="1"
+                  value="60"
+                  required
+                />
+              </label>
+
+              <label class="field checkbox">
+                <input id="exam-randomize" type="checkbox" />
+                <span>Randomize Questions</span>
+              </label>
+            </div>
+
+            <div class="form-grid form-grid-2">
+              <label class="field">
+                <span class="label">Start time (optional)</span>
+                <input id="exam-start" type="datetime-local" />
+              </label>
+
+              <label class="field">
+                <span class="label">End time (optional)</span>
+                <input id="exam-end" type="datetime-local" />
+              </label>
+            </div>
+
+            <label class="field">
+              <span class="label">Difficulty balance (JSON) optional</span>
+              <input
+                id="exam-balance"
+                placeholder='{"easy":2,"medium":3,"hard":1}'
+              />
+              <span class="hint">Leave empty if not using balancing.</span>
+            </label>
+
+            <div class="row">
+              <button class="btn btn-primary" type="submit">Create Exam</button>
+              <div id="create-exam-msg" class="muted small"></div>
+            </div>
+          </form>
+        </section>
+
+        <!-- Exams list -->
+        <section class="card">
+          <div class="card-head">
+            <h2>Exams</h2>
+            <span class="muted small">Loaded for selected section</span>
+          </div>
+          <div id="exams-list" class="list muted">
+            Select a section to load exams…
+          </div>
+        </section>
+      </section>
+
+      <!-- Builder -->
+      <section class="card">
+        <div class="card-head">
+          <h2>Build Questions</h2>
+          <span class="muted small">Choose an exam, then add questions.</span>
+        </div>
+
+        <div class="toolbar">
+          <label class="field">
+            <span class="label">Selected Exam</span>
+            <select id="exam-select"></select>
+          </label>
+
+          <div class="toolbar-actions">
+            <button class="btn" id="load-exam" type="button">
+              Load Details
+            </button>
+            <button class="btn btn-primary" id="publish-exam" type="button">
+              Publish
+            </button>
+            <button class="btn" id="close-exam" type="button">Close</button>
+
+            <span id="exam-status-pill" class="pill">Status: —</span>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Question modes">
+          <button class="tab active" data-tab="manual" type="button">
+            Manual Question
+          </button>
+          <button class="tab" data-tab="ai" type="button">AI Generator</button>
+          <button class="tab" data-tab="bank" type="button">
+            Question Bank
+          </button>
+        </div>
+
+        <!-- MANUAL -->
+        <div class="panel active" id="panel-manual">
+          <form id="manual-q-form" class="stack">
+            <div class="form-grid form-grid-3">
+              <label class="field">
+                <span class="label">Type</span>
+                <select id="q-type">
+                  <option value="multiple_choice">Multiple Choice</option>
+                  <option value="true_false">True / False</option>
+                  <option value="descriptive">Descriptive</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span class="label">Difficulty</span>
+                <select id="q-difficulty">
+                  <option value="easy">Easy</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="hard">Hard</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span class="label">Points</span>
+                <input
+                  id="q-points"
+                  type="number"
+                  min="0.5"
+                  step="0.5"
+                  value="1"
+                />
+              </label>
+            </div>
+
+            <label class="field">
+              <span class="label">Question prompt</span>
+              <textarea id="q-prompt" rows="3" required></textarea>
+            </label>
+
+            <div id="mcq-area" class="stack soft">
+              <div class="form-grid form-grid-2">
+                <label class="field"
+                  ><span class="label">A</span><input id="mcq-a"
+                /></label>
+                <label class="field"
+                  ><span class="label">B</span><input id="mcq-b"
+                /></label>
+                <label class="field"
+                  ><span class="label">C</span><input id="mcq-c"
+                /></label>
+                <label class="field"
+                  ><span class="label">D</span><input id="mcq-d"
+                /></label>
+              </div>
+
+              <label class="field">
+                <span class="label">Correct answer (A/B/C/D)</span>
+                <input id="mcq-correct" placeholder="A" />
+              </label>
+            </div>
+
+            <div
+              id="tf-area"
+              class="form-grid form-grid-2"
+              style="display: none"
+            >
+              <label class="field">
+                <span class="label">Correct answer</span>
+                <select id="tf-correct">
+                  <option value="true">True</option>
+                  <option value="false">False</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="field">
+              <span class="label">Explanation (optional)</span>
+              <input id="q-explain" />
+            </label>
+
+            <div class="row">
+              <button class="btn btn-primary" type="submit">
+                Add Question
+              </button>
+              <div id="manual-msg" class="muted small"></div>
+            </div>
+          </form>
+        </div>
+
+        <!-- AI -->
+        <div class="panel" id="panel-ai">
+          <form id="ai-q-form" class="stack">
+            <div class="form-grid form-grid-3">
+              <label class="field">
+                <span class="label">Difficulty</span>
+                <select id="ai-difficulty">
+                  <option value="easy">Easy</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="hard">Hard</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span class="label">Question type</span>
+                <select id="ai-type">
+                  <option value="multiple_choice" selected>
+                    Multiple Choice
+                  </option>
+                  <option value="true_false">True / False</option>
+                  <option value="descriptive">Descriptive</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span class="label">Count</span>
+                <input id="ai-count" type="number" min="1" max="20" value="5" />
+              </label>
+            </div>
+
+            <label class="field">
+              <span class="label"
+                >Reference materials (paste text / notes)</span
+              >
+              <textarea id="ai-ref" rows="4"></textarea>
+            </label>
+
+            <label class="field checkbox">
+              <input id="ai-save-bank" type="checkbox" />
+              <span>Store generated questions in Question Bank</span>
+            </label>
+
+            <div class="row">
+              <button class="btn btn-primary" type="submit">
+                Generate Questions + Add
+              </button>
+              <div id="ai-msg" class="muted small"></div>
+            </div>
+          </form>
+
+          <pre id="ai-raw" class="jsonbox" aria-label="AI Raw JSON"></pre>
+        </div>
+
+        <!-- BANK -->
+        <div class="panel" id="panel-bank">
+          <div class="toolbar">
+            <label class="field">
+              <span class="label">Filter difficulty</span>
+              <select id="bank-difficulty">
+                <option value="">Any</option>
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span class="label">Filter type</span>
+              <select id="bank-type">
+                <option value="">Any</option>
+                <option value="multiple_choice">Multiple Choice</option>
+                <option value="true_false">True / False</option>
+                <option value="descriptive">Descriptive</option>
+              </select>
+            </label>
+
+            <div class="toolbar-actions">
+              <button class="btn" id="load-bank" type="button">
+                Load Bank
+              </button>
+            </div>
+          </div>
+
+          <div id="bank-list" class="list muted">
+            Load question bank to add questions…
+          </div>
+        </div>
+
+        <hr class="sep" />
+
+        <h3 class="section-title">Exam Questions</h3>
+        <div id="exam-questions" class="list muted">
+          Load an exam to see its questions…
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

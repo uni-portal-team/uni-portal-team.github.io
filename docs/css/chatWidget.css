@@ -1,0 +1,129 @@
+/* Floating chat button */
+.chat-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  z-index: 9999;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+  background: #1f6feb;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chat-fab:active {
+  transform: translateY(1px);
+}
+
+/* Popup window */
+.chat-popup {
+  position: fixed;
+  right: 20px;
+  bottom: 90px;
+  width: 320px;
+  max-width: calc(100vw - 40px);
+  height: 420px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25);
+  z-index: 9999;
+  overflow: hidden;
+  display: none;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.chat-popup.open {
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-header {
+  padding: 12px 12px;
+  background: #0b1f3a;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.chat-header button {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.chat-messages {
+  padding: 10px;
+  overflow-y: auto;
+  flex: 1;
+  background: #f6f7f9;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.chat-msg {
+  margin: 8px 0;
+  display: flex;
+}
+.chat-msg.visitor {
+  justify-content: flex-end;
+}
+.chat-msg.admin {
+  justify-content: flex-start;
+}
+
+.chat-bubble {
+  max-width: 78%;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.25;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.chat-msg.visitor .chat-bubble {
+  background: #1f6feb;
+  color: white;
+  border-bottom-right-radius: 6px;
+}
+
+.chat-msg.admin .chat-bubble {
+  background: white;
+  color: #111;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-bottom-left-radius: 6px;
+}
+
+.chat-input {
+  padding: 10px;
+  display: flex;
+  gap: 8px;
+  background: white;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  outline: none;
+}
+
+.chat-input button {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: #0b1f3a;
+  color: white;
+}

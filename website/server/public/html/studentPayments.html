@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Payments</title>
+    <link rel="stylesheet" href="/css/student.css" />
+    <link rel="stylesheet" href="/css/home.css" />
+    <link rel="stylesheet" href="/css/theme.css" />
+    <link rel="stylesheet" href="/css/studentPayment.css" />
+    <script defer src="/js/studentPayments.js"></script>
+  </head>
+  <body class="student-payments">
+    <div class="wrapper">
+      <aside class="sidebar">
+        <div class="profile-summary">
+          <h3>Payments</h3>
+          <p>See & pay your section fees</p>
+        </div>
+        <nav>
+          <ul>
+            <li>
+              <a href="/dashboards/student">← Back to Dashboard</a>
+            </li>
+            <li>
+              <div class="logout-container">
+                <button id="logout-btn" class="btn-logout">Logout</button>
+              </div>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <section class="active">
+          <h2>My Payments</h2>
+
+          <div
+            style="
+              display: flex;
+              gap: 12px;
+              align-items: center;
+              margin: 12px 0;
+            "
+          >
+            <label for="semesterSelect"><b>Semester:</b></label>
+            <select id="semesterSelect">
+              <option value="All">All</option>
+            </select>
+            <button id="refreshBtn">Refresh</button>
+            <button id="payAllBtn" class="danger" style="margin-left: auto; display: none;">
+              Pay All Unpaid (Shown)
+            </button>
+          </div>
+
+          <table style="width: 100%; border-collapse: collapse">
+            <thead>
+              <tr>
+                <th>Semester</th>
+                <th>Course</th>
+                <th>Credits</th>
+                <th>Due</th>
+                <th>Paid</th>
+                <th>Balance</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="paymentsBody"></tbody>
+          </table>
+
+          <p id="totalLine" style="margin-top: 14px"></p>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

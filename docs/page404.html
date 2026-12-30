@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  <script src="./js/mockApi.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 - Robot Dimension</title>
+    <link rel="stylesheet" href="./css/page404.css" />
+  </head>
+
+  <body>
+    <div class="bg">
+      <div class="stars"></div>
+      <div class="stars s2"></div>
+      <div class="stars s3"></div>
+    </div>
+
+    <main class="wrap">
+      <section class="card" aria-label="404 page not found">
+        <!-- =========================
+             INTRO VIEW (SHOW FIRST)
+             Bigger robot centered + button under it
+        ========================== -->
+        <div id="introView" class="introCenter" style="display: flex;">
+          <div class="robot bigRobot" aria-hidden="true">
+            <div class="head">
+              <div class="eye left"></div>
+              <div class="eye right"></div>
+              <div class="mouth"></div>
+            </div>
+
+            <div
+              class="body"
+              style="display:flex; justify-content:center; align-items:center;"
+            >
+              <p style="color:#f5a623; font-weight:900; font-size:35px; margin:0;">
+                404
+              </p>
+            </div>
+
+            <div class="shadow"></div>
+          </div>
+
+          <button class="btn primary" id="playGameBtn" type="button" style="margin-top: 100px;">
+            Play Game ▶
+          </button>
+
+          <p class="tiny introHint">
+            The page is missing… but the robot is bored. Help it escape the 404 dimension.
+          </p>
+        </div>
+
+        <!-- =========================
+             GAME VIEW (HIDDEN FIRST)
+        ========================== -->
+        <div id="gameView" class="hidden">
+          <h1 style="margin-top:0;">Robot Run: Escape the 404 Dimension 🤖</h1>
+
+          <p class="subtitle">
+            <b>Press Space</b> (or tap) to jump • <b>R</b> to restart
+          </p>
+
+          <div class="gameShell" id="gameShell1">
+            <canvas id="game" width="900" height="260" aria-label="Robot runner game"></canvas>
+
+            <div class="hud">
+              <div class="hudLeft">
+                <span class="chip" id="statusChip">READY</span>
+                <span class="hint">Space / Tap to jump • R to restart</span>
+              </div>
+              <div class="hudRight">
+                <span class="score">Score: <b id="score">0</b></span>
+                <span class="score">Best: <b id="best">0</b></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <a class="btn primary" href="/">Take me home</a>
+            <a class="btn" href="./shop.html">Go shopping</a>
+
+            <button class="btn ghost" id="restartBtn" type="button">
+              Restart game ↻
+            </button>
+
+            <button class="btn" id="backBtn" type="button">← Back</button>
+          </div>
+
+          <p class="tiny">
+            Pro tip: if the robot bonks a cone, it was definitely lag. Definitely.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      // ---------------------------
+      // VIEW TOGGLING
+      // ---------------------------
+      const introView = document.getElementById("introView");
+      const gameView = document.getElementById("gameView");
+      const playGameBtn = document.getElementById("playGameBtn");
+      const backBtn = document.getElementById("backBtn");
+
+      let gameInitialized = false;
+
+      playGameBtn.addEventListener("click", () => {
+        introView.classList.add("hidden");
+        gameView.classList.remove("hidden");
+
+        if (!gameInitialized) {
+          gameInitialized = true;
+          startRobotGame();
+        }
+      });
+
+      backBtn.addEventListener("click", () => {
+        gameView.classList.add("hidden");
+        introView.classList.remove("hidden");
+      });
+
+      // ============================
+      // ROBOT RUNNER GAME
+      // (Starts only after clicking Play)
+      // ============================
+      function startRobotGame() {
+        const canvas = document.getElementById("game");
+        const ctx = canvas.getContext("2d");
+
+        const scoreEl = document.getElementById("score");
+        const bestEl = document.getElementById("best");
+        const chipEl = document.getElementById("statusChip");
+        const restartBtn = document.getElementById("restartBtn");
+
+        // --- HiDPI crispness ---
+        function fitCanvasToCSS() {
+          const dpr = Math.max(1, window.devicePixelRatio || 1);
+          const cssW = canvas.clientWidth;
+          const cssH = canvas.clientHeight;
+          canvas.width = Math.floor(cssW * dpr);
+          canvas.height = Math.floor(cssH * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        const W = () => canvas.clientWidth;
+        const H = () => canvas.clientHeight;
+
+        const groundPadding = 36;
+        const gravity = 2200;
+
+        const robot = {
+          x: 90,
+          y: 0,
+          w: 54,
+          h: 70,
+          vy: 0,
+          onGround: true,
+          blinkT: 0,
+        };
+
+        let obstacles = [];
+        let t = 0;
+        let last = 0;
+        let running = false;
+        let gameOver = false;
+
+        let score = 0;
+        let best = Number(localStorage.getItem("robot404_best") || 0);
+        bestEl.textContent = String(best);
+
+        let speed = 420;
+        let spawnTimer = 0;
+        let spawnEvery = 1.15;
+
+        function groundY() {
+          return H() - groundPadding;
+        }
+
+        function reset() {
+          obstacles = [];
+          t = 0;
+          last = 0;
+          score = 0;
+          speed = 420;
+          spawnTimer = 0;
+          spawnEvery = 1.15;
+          robot.y = groundY() - robot.h;
+          robot.vy = 0;
+          robot.onGround = true;
+          gameOver = false;
+          running = false;
+          chipEl.textContent = "READY";
+          scoreEl.textContent = "0";
+        }
+
+        function jump() {
+          if (gameOver) return;
+          if (!running) {
+            running = true;
+            chipEl.textContent = "GO!";
+          }
+          if (robot.onGround) {
+            robot.vy = -820;
+            robot.onGround = false;
+          }
+        }
+
+        function restart() {
+          reset();
+          running = true;
+          chipEl.textContent = "GO!";
+        }
+
+        function rand(min, max) {
+          return Math.random() * (max - min) + min;
+        }
+
+        function spawnObstacle() {
+          const h = Math.round(rand(26, 56));
+          const w = Math.round(rand(16, 28));
+          obstacles.push({ x: W() + 30, y: groundY() - h, w, h });
+        }
+
+        function aabb(ax, ay, aw, ah, bx, by, bw, bh) {
+          return ax < bx + bw && ax + aw > bx && ay < by + bh && ay + ah > by;
+        }
+
+        function drawBackground() {
+          const g = ctx.createLinearGradient(0, 0, 0, H());
+          g.addColorStop(0, "rgba(255,255,255,0.06)");
+          g.addColorStop(1, "rgba(0,0,0,0.12)");
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, W(), H());
+
+          // ground line
+          ctx.strokeStyle = "rgba(255,255,255,0.18)";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(16, groundY() + 1);
+          ctx.lineTo(W() - 16, groundY() + 1);
+          ctx.stroke();
+
+          // small dashes
+          ctx.strokeStyle = "rgba(255,255,255,0.10)";
+          ctx.lineWidth = 2;
+          const dashY = groundY() + 14;
+          for (let x = 20; x < W() - 20; x += 28) {
+            ctx.beginPath();
+            ctx.moveTo(x, dashY);
+            ctx.lineTo(x + 12, dashY);
+            ctx.stroke();
+          }
+        }
+
+        function drawObstacle(o) {
+          ctx.fillStyle = "#f5a52387";
+          ctx.strokeStyle = "#f5a623";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(o.x, o.y, o.w, o.h, 10);
+          ctx.fill();
+          ctx.stroke();
+
+          // stripes
+          ctx.strokeStyle = "rgba(255,255,255,0.16)";
+          ctx.lineWidth = 2;
+          for (let i = 1; i <= 2; i++) {
+            const yy = o.y + (o.h * i) / 3;
+            ctx.beginPath();
+            ctx.moveTo(o.x + 4, yy);
+            ctx.lineTo(o.x + o.w - 4, yy);
+            ctx.stroke();
+          }
+        }
+
+        // ✅ UPDATED: Robot drawing now includes arms (hands) like your CSS robot
+        function drawRobot() {
+          const x = robot.x;
+          const y = robot.y;
+
+          // shadow
+          ctx.fillStyle = "rgba(0,0,0,0.20)";
+          ctx.beginPath();
+          ctx.ellipse(
+            x + robot.w * 0.48,
+            groundY() + 18,
+            26,
+            6,
+            0,
+            0,
+            Math.PI * 2
+          );
+          ctx.fill();
+
+          // sizes
+          const headW = 52, headH = 34;
+          const bodyW = 44, bodyH = 36;
+
+          const headX = x + 1;
+          const headY = y + 2;
+
+          const bodyX = x + 6;
+          const bodyY = y + 30;
+
+          // arms (hands) — like CSS robot pseudo-arms
+          ctx.fillStyle = "rgba(255,255,255,0.08)";
+          ctx.strokeStyle = "rgba(255,255,255,0.18)";
+          ctx.lineWidth = 2;
+
+          // left arm
+          ctx.beginPath();
+          ctx.roundRect(bodyX - 12, bodyY + 6, 14, 22, 10);
+          ctx.fill();
+          ctx.stroke();
+
+          // right arm
+          ctx.beginPath();
+          ctx.roundRect(bodyX + bodyW - 2, bodyY + 6, 14, 22, 10);
+          ctx.fill();
+          ctx.stroke();
+
+          // legs (optional but looks nicer)
+          ctx.fillStyle = "rgba(255,255,255,0.10)";
+          ctx.strokeStyle = "rgba(255,255,255,0.18)";
+          const legY = bodyY + bodyH - 2;
+          ctx.beginPath();
+          ctx.roundRect(bodyX + 10, legY, 10, 18, 8);
+          ctx.roundRect(bodyX + 24, legY, 10, 18, 8);
+          ctx.fill();
+          ctx.stroke();
+
+          // body
+          ctx.fillStyle = "rgba(255,255,255,0.12)";
+          ctx.strokeStyle = "rgba(255,255,255,0.22)";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(bodyX, bodyY, bodyW, bodyH, 14);
+          ctx.fill();
+          ctx.stroke();
+
+          // head
+          ctx.fillStyle = "rgba(255,255,255,0.14)";
+          ctx.strokeStyle = "rgba(255,255,255,0.26)";
+          ctx.beginPath();
+          ctx.roundRect(headX, headY, headW, headH, 14);
+          ctx.fill();
+          ctx.stroke();
+
+          // blink eyes
+          robot.blinkT += 1;
+          const blink = (Math.floor(robot.blinkT) % 180) > 174;
+          const eyeH = blink ? 2 : 8;
+
+          ctx.fillStyle = "rgba(255,255,255,0.80)";
+          ctx.beginPath();
+          ctx.roundRect(headX + 14, headY + 12, 8, eyeH, 4);
+          ctx.roundRect(headX + 30, headY + 12, 8, eyeH, 4);
+          ctx.fill();
+
+          // mouth scanner
+          ctx.fillStyle = "rgba(255,255,255,0.20)";
+          ctx.beginPath();
+          ctx.roundRect(headX + 16, headY + 22, 20, 6, 999);
+          ctx.fill();
+
+          const scanX = headX + 16 + ((t * 180) % 30) - 5;
+          ctx.fillStyle = "#f5a52387";
+          ctx.beginPath();
+          ctx.roundRect(scanX, headY + 22, 10, 6, 999);
+          ctx.fill();
+        }
+
+        function step(dt) {
+          if (!running || gameOver) return;
+
+          // difficulty ramp
+          speed += dt * 10;
+          spawnEvery = Math.max(0.72, spawnEvery - dt * 0.004);
+
+          // physics
+          robot.vy += gravity * dt;
+          robot.y += robot.vy * dt;
+
+          const gy = groundY();
+          if (robot.y + robot.h >= gy) {
+            robot.y = gy - robot.h;
+            robot.vy = 0;
+            robot.onGround = true;
+          }
+
+          // spawn
+          spawnTimer += dt;
+          if (spawnTimer >= spawnEvery) {
+            spawnTimer = 0;
+            spawnObstacle();
+            if (Math.random() < 0.18) {
+              setTimeout(() => spawnObstacle(), rand(120, 260));
+            }
+          }
+
+          // move
+          for (const o of obstacles) o.x -= speed * dt;
+          obstacles = obstacles.filter((o) => o.x + o.w > -40);
+
+          // collision (slightly smaller hitbox)
+          const hit = {
+            x: robot.x + 8,
+            y: robot.y + 10,
+            w: robot.w - 16,
+            h: robot.h - 10,
+          };
+
+          for (const o of obstacles) {
+            if (aabb(hit.x, hit.y, hit.w, hit.h, o.x, o.y, o.w, o.h)) {
+              gameOver = true;
+              running = false;
+              chipEl.textContent = "GAME OVER";
+
+              if (score > best) {
+                best = score;
+                localStorage.setItem("robot404_best", String(best));
+                bestEl.textContent = String(best);
+              }
+              break;
+            }
+          }
+
+          // score
+          score += Math.floor(dt * 120);
+          scoreEl.textContent = String(score);
+        }
+
+        function render() {
+          ctx.clearRect(0, 0, W(), H());
+          drawBackground();
+          for (const o of obstacles) drawObstacle(o);
+          drawRobot();
+
+          if (!running && !gameOver) {
+            ctx.fillStyle = "rgba(255,255,255,0.75)";
+            ctx.font = "700 16px system-ui, -apple-system, Segoe UI, Roboto, Arial";
+            ctx.fillText("Press Space or Tap to start/jump", 18, 28);
+          }
+
+          if (gameOver) {
+            ctx.fillStyle = "rgba(0,0,0,0.35)";
+            ctx.fillRect(0, 0, W(), H());
+
+            ctx.fillStyle = "rgba(255,255,255,0.92)";
+            ctx.font = "800 28px system-ui, -apple-system, Segoe UI, Roboto, Arial";
+            ctx.fillText("404 BONK!", 18, 52);
+
+            ctx.fillStyle = "rgba(255,255,255,0.78)";
+            ctx.font = "700 16px system-ui, -apple-system, Segoe UI, Roboto, Arial";
+            ctx.fillText("Press R (or click Restart) to try again.", 18, 78);
+          }
+        }
+
+        function loop(ts) {
+          if (!last) last = ts;
+          const dt = Math.min(0.033, (ts - last) / 1000);
+          last = ts;
+          t += dt;
+
+          step(dt);
+          render();
+
+          requestAnimationFrame(loop);
+        }
+
+        // Inputs (only when game view is visible)
+        window.addEventListener("keydown", (e) => {
+          if (gameView.classList.contains("hidden")) return;
+
+          if (e.code === "Space") {
+            e.preventDefault();
+            jump();
+          }
+          if (e.code === "KeyR") {
+            e.preventDefault();
+            restart();
+          }
+        });
+
+        canvas.addEventListener("pointerdown", () => {
+          if (gameView.classList.contains("hidden")) return;
+
+          if (gameOver) restart();
+          else jump();
+        });
+
+        restartBtn.addEventListener("click", () => restart());
+
+        function resize() {
+          fitCanvasToCSS();
+          if (!robot.y) robot.y = groundY() - robot.h;
+          render();
+        }
+
+        // Start
+        reset();
+        requestAnimationFrame(loop);
+        window.addEventListener("resize", resize);
+        setTimeout(resize, 0);
+      }
+    </script>
+  </body>
+</html>

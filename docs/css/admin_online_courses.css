@@ -1,0 +1,103 @@
+.content {
+  padding: 24px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+
+.row{
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;     
+  align-items: flex-start;
+}
+
+.row > label{
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 220px;      /* ✅ grow, shrink, base width */
+  min-width: 200px;     /* ✅ keep reasonable minimum */
+}
+
+.row input,
+.row select,
+.row textarea{
+  width: 100%;          /* ✅ inputs fill label width */
+  box-sizing: border-box;
+}
+
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 14px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+}
+
+input, select, textarea {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+button {
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #3498db;
+  color: #fff;
+}
+
+button.secondary {
+  background: #2c3e50;
+}
+
+button.danger {
+  background: #e74c3c;
+}
+
+.muted {
+  color: #666;
+  font-size: 13px;
+}
+
+.videos {
+  margin-top: 10px;
+}
+
+.videoRow {
+  display: flex;
+  grid-template-columns: 1fr 2fr 120px 90px;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 900px) {
+  .videoRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(52, 152, 219, 0.12);
+  color: #2c3e50;
+  font-size: 12px;
+  font-weight: 600;
+}

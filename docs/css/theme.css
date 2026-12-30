@@ -1,0 +1,195 @@
+:root {
+  /* ---- DARK (default) ---- */
+  --bg: #071427;
+  --bg2: #0b1f3a;
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface-2: rgba(255, 255, 255, 0.09);
+  --text: rgba(255, 255, 255, 0.92);
+  --muted: rgba(255, 255, 255, 0.72);
+  --border: rgba(255, 255, 255, 0.1);
+
+  --accent: #f5a623;
+  --accent-2: #60a5fa;
+
+  --nav-bg: rgba(8, 26, 51, 0.96);
+  --nav-link: rgba(255, 255, 255, 0.86);
+  --nav-link-hover: rgba(255, 255, 255, 1);
+
+  --shadow-soft: 0 10px 26px rgba(0, 0, 0, 0.28);
+  --card: rgba(15, 42, 79, 0.78);
+  --stroke: rgba(255, 255, 255, 0.14);
+  --transparent: rgba(8, 26, 51, 0.28);
+  --shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+  --ok: #34d399;
+}
+
+/* ---- LIGHT ---- */
+:root[data-theme="light"] {
+  --bg: #f7f8fb;
+  --bg2: #f7f8fb;
+  --surface: #ffffff;
+  --surface-2: #f1f3f8;
+  --text: #0f172a;
+  --muted: rgba(15, 23, 42, 0.72);
+  --border: rgba(15, 23, 42, 0.12);
+
+  --accent: #f5a623;
+  --accent-2: #3b82f6;
+
+  --nav-bg: rgba(255, 255, 255, 0.78);
+  --nav-link: rgba(15, 23, 42, 0.85);
+  --nav-link-hover: rgba(15, 23, 42, 1);
+
+  --shadow-soft: 0 8px 18px rgba(2, 6, 23, 0.08);
+  --card: rgba(255, 255, 255, 0.78);
+  --stroke: rgba(23, 23, 23, 0.14);
+  --transparent: rgba(255, 255, 255, 0.78);
+  --shadow: 0 12px 30px rgba(2, 6, 23, 0.1);
+  --ok: #22c55e;
+}
+
+a {
+  color: inherit;
+}
+
+/* Smooth transition when toggling */
+@media (prefers-reduced-motion: no-preference) {
+  html,
+  body,
+  .nav,
+  input,
+  select,
+  textarea,
+  button {
+    transition:
+      background-color 220ms ease,
+      color 220ms ease,
+      border-color 220ms ease,
+      box-shadow 220ms ease;
+  }
+}
+
+/* ===== Navbar overrides ===== */
+.nav {
+  background: var(--nav-bg) !important;
+  border-bottom: 1px solid var(--border) !important;
+  backdrop-filter: blur(10px);
+}
+
+.nav .brand,
+.nav .nav__links a,
+.nav .nav__iconBtn,
+.nav .nav__burger {
+  color: var(--nav-link) !important;
+}
+
+.nav .nav__links a:hover,
+.nav .nav__iconBtn:hover {
+  color: var(--nav-link-hover) !important;
+}
+
+/* ===== Inputs ===== */
+input,
+select,
+textarea {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted) !important;
+}
+
+/* ===== Theme toggle button ===== */
+.themeToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--nav-link);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+}
+
+:root[data-theme="light"] .themeToggle {
+  background: rgba(15, 23, 42, 0.05);
+}
+
+.themeToggle:hover {
+  box-shadow: 0 0 0 4px rgba(245, 166, 35, 0.18);
+}
+
+.themeIcon svg {
+  display: block;
+}
+
+/* DARK mode (default) */
+:root:not([data-theme="light"]) .hero__overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 26, 51, 0.55),
+    rgba(8, 26, 51, 0.9)
+  ) !important;
+}
+
+/* LIGHT mode */
+:root[data-theme="light"] .hero__overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 26, 51, 0.55),
+    rgba(8, 26, 51, 0.1)
+  ) !important;
+}
+
+/* HERO text color on LIGHT mode (because background is dark video) */
+:root[data-theme="light"] .hero {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+:root[data-theme="light"] .hero .hero__kicker,
+:root[data-theme="light"] .hero .hero__title,
+:root[data-theme="light"] .hero .hero__text,
+:root[data-theme="light"] .hero .heroBox__title,
+:root[data-theme="light"] .hero .heroBox__text {
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+/* Make secondary text slightly softer */
+:root[data-theme="light"] .hero .hero__text,
+:root[data-theme="light"] .hero .heroBox__text {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+/* Links hover */
+:root[data-theme="light"] .hero .heroBox__link:hover {
+  color: #ffffff !important;
+}
+
+/* dashboard auth visual overlay - LIGHT mode */
+:root[data-theme="light"] .authVisual__overlay {
+  background:
+    linear-gradient(120deg, rgba(8, 26, 51, 0.1), rgba(8, 26, 51, 0.2)),
+    radial-gradient(
+      700px 420px at 22% 20%,
+      rgba(245, 166, 35, 0.18),
+      transparent 60%
+    ) !important;
+}
+
+/* Light mode: password toggle icon uses normal text color */
+:root[data-theme="light"] .pwToggle i {
+  color: var(--text) !important;
+}
+
+/* Light mode sidebar background */
+:root[data-theme="light"] .sidebar {
+  background: rgba(255, 255, 255, 0.88) !important;
+  box-shadow: var(--shadow-soft);
+}

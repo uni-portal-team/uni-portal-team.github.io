@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="./js/mockApi.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin - Online Courses</title>
+  <link rel="stylesheet" href="./css/admin.css" />
+  <link rel="stylesheet" href="./css/admin_online_courses.css" />
+  <script defer src="./js/admin_online_courses.js"></script>
+</head>
+<body>
+  <div class="wrapper">
+    <aside class="sidebar">
+      <h2>Admin</h2>
+      <nav>
+        <ul>
+          <li><a href="./admin.html">Main Dashboard</a></li>
+          <li class="active"><a href="./admin_online_courses.html">Online Courses</a></li>
+          <li><a href="./admin_exam_manager.html">Online Course Exams</a></li>
+          <li><a href="/">Home</a></li>
+          <li>
+            <div class="logout-container">
+              <button id="logout-btn" class="btn-logout">Logout</button>
+            </div>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <section class="card">
+        <h3>Add New Online Course</h3>
+        <div class="muted">Creates a product, its own section (ONLINE), videos, pass threshold, and certificate image. Use the Exam Manager page to create the exam, then link it as the final exam.</div>
+
+        <form id="createForm" style="margin-top:12px">
+          <div class="row">
+            <label >Title
+              <input id="title" required />
+            </label>
+
+            <label >Department
+              <select id="department" required>
+                <option value="">Select department...</option>
+              </select>
+            </label>
+
+            <label >Price (€)
+              <input id="price" type="number" step="0.01" min="0" value="0" required />
+            </label>
+
+            <label>Pass Threshold
+              <input id="threshold" type="number" step="0.01" min="0" value="0" required />
+            </label>
+          </div>
+
+          <div class="row" style="margin-top:10px">
+            <label style="flex:1">Short Description
+              <textarea id="desc" rows="2"></textarea>
+            </label>
+          </div>
+
+          <div class="row" style="margin-top:10px">
+            <label style="min-width:320px">Certificate Image (PNG/JPG)
+              <input id="certificate" type="file" accept="image/*" />
+            </label>
+          </div>
+
+          <div class="videos">
+            <h4 style="margin:12px 0 6px">Videos</h4>
+            <div class="muted">Add URLs (YouTube or direct MP4). Students will see them in order.</div>
+            <div id="videosWrap" style="margin-top:10px"></div>
+            <div class="row" style="margin-top:8px">
+              <button type="button" id="addVideoBtn" class="secondary">+ Add Video</button>
+            </div>
+          </div>
+
+          <div class="row" style="margin-top:14px">
+            <button type="submit">Create Online Course</button>
+            <div id="createMsg" class="muted"></div>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h3>Existing Online Courses</h3>
+        <div class="row" style="margin-top:8px">
+          <button type="button" id="refreshBtn" class="secondary">Refresh</button>
+          <div id="listMsg" class="muted"></div>
+        </div>
+        <div id="coursesGrid" class="grid" style="margin-top:12px"></div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
